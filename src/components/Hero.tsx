@@ -99,7 +99,7 @@ export function Hero() {
           className="text-5xl md:text-7xl font-bold text-white mb-6 tracking-tight leading-tight"
           variants={fadeInUp}
         >
-          Finally See What AI<br />Is Really Doing in<br />Your Codebase
+          Upskill at the speed of AI
         </motion.h1>
 
         <motion.p
