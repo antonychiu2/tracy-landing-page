@@ -46,11 +46,11 @@ export function HowItWorks() {
             return (
               <div key={idx} className="relative">
                 <div className="flex flex-col items-center">
+                  <div className="mb-4">
+                    <Icon className="text-blue-600" size={32} />
+                  </div>
                   <div className="w-20 h-20 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold text-2xl mb-4 flex-shrink-0">
                     {step.number}
-                  </div>
-                  <div className="absolute top-32 left-1/2 transform -translate-x-1/2 hidden md:block">
-                    <Icon className="text-blue-600" size={32} />
                   </div>
                 </div>
 
