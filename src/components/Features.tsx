@@ -1,4 +1,6 @@
+import { motion } from 'framer-motion';
 import { Layers, MessageSquare, BarChart3, Zap } from 'lucide-react';
+import { fadeInUp, scaleIn, staggerContainer, staggerItem } from '../utils/animations';
 
 export function Features() {
   const features = [
@@ -27,22 +29,42 @@ export function Features() {
   return (
     <section id="features" className="py-24 px-4 bg-white">
       <div className="max-w-6xl mx-auto">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+        <motion.div
+          className="text-center mb-16"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.3 }}
+          variants={staggerContainer}
+        >
+          <motion.h2
+            className="text-4xl md:text-5xl font-bold text-gray-900 mb-4"
+            variants={fadeInUp}
+          >
             WHAT YOU GET
-          </h2>
-          <p className="text-lg text-gray-600">
+          </motion.h2>
+          <motion.p
+            className="text-lg text-gray-600"
+            variants={fadeInUp}
+          >
             Everything you need to understand and optimize your AI coding workflow
-          </p>
-        </div>
+          </motion.p>
+        </motion.div>
 
-        <div className="grid md:grid-cols-2 gap-8">
+        <motion.div
+          className="grid md:grid-cols-2 gap-8"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
+          variants={staggerContainer}
+        >
           {features.map((feature, idx) => {
             const Icon = feature.icon;
             return (
-              <div
+              <motion.div
                 key={idx}
-                className="bg-white rounded-lg border border-gray-200 p-8 hover:shadow-md transition-shadow duration-200"
+                className="bg-white rounded-lg border border-gray-200 p-8 transition-all duration-200"
+                variants={scaleIn}
+                whileHover={{ y: -5, shadow: "0 10px 30px rgba(0,0,0,0.1)" }}
               >
                 <div className="flex items-start gap-4">
                   <div className="p-3 bg-blue-50 rounded-lg flex-shrink-0">
@@ -57,10 +79,10 @@ export function Features() {
                     </p>
                   </div>
                 </div>
-              </div>
+              </motion.div>
             );
           })}
-        </div>
+        </motion.div>
       </div>
     </section>
   );

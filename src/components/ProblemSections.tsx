@@ -1,31 +1,57 @@
+import { motion, useScroll, useTransform } from 'framer-motion';
 import { CheckCircle2 } from 'lucide-react';
+import { fadeInUp, slideInLeft, slideInRight, staggerContainer, staggerItem } from '../utils/animations';
 
 export function ProblemSections() {
+  const { scrollYProgress } = useScroll();
+  const y1 = useTransform(scrollYProgress, [0, 1], [0, -50]);
+  const y2 = useTransform(scrollYProgress, [0, 1], [0, 50]);
+
   return (
     <div className="space-y-24 py-24 px-4 bg-white">
       <section className="max-w-6xl mx-auto">
         <div className="grid md:grid-cols-2 gap-12 items-center">
-          <div>
-            <div className="text-sm font-bold text-blue-600 mb-4 tracking-wide">STOP GUESSING IN CODE REVIEW</div>
-            <p className="text-lg text-gray-600 mb-6 leading-relaxed">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.3 }}
+            variants={staggerContainer}
+          >
+            <motion.div
+              className="text-sm font-bold text-blue-600 mb-4 tracking-wide"
+              variants={staggerItem}
+            >
+              STOP GUESSING IN CODE REVIEW
+            </motion.div>
+            <motion.p
+              className="text-lg text-gray-600 mb-6 leading-relaxed"
+              variants={staggerItem}
+            >
               Stop wondering which parts of your code are AI-generated. Tracy shows exactly what code came from AI and which prompts created it. Review with confidence, not confusion.
-            </p>
-            <ul className="space-y-3 text-gray-700">
-              <li className="flex gap-3">
+            </motion.p>
+            <motion.ul className="space-y-3 text-gray-700" variants={staggerContainer}>
+              <motion.li className="flex gap-3" variants={staggerItem}>
                 <CheckCircle2 className="text-blue-600 flex-shrink-0" size={20} />
                 <span>See AI percentage in each PR at a glance</span>
-              </li>
-              <li className="flex gap-3">
+              </motion.li>
+              <motion.li className="flex gap-3" variants={staggerItem}>
                 <CheckCircle2 className="text-blue-600 flex-shrink-0" size={20} />
                 <span>Line-by-line attribution with model info</span>
-              </li>
-              <li className="flex gap-3">
+              </motion.li>
+              <motion.li className="flex gap-3" variants={staggerItem}>
                 <CheckCircle2 className="text-blue-600 flex-shrink-0" size={20} />
                 <span>Click any line for instant AI explanation</span>
-              </li>
-            </ul>
-          </div>
-          <div className="space-y-4">
+              </motion.li>
+            </motion.ul>
+          </motion.div>
+          <motion.div
+            className="space-y-4"
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.3 }}
+            variants={slideInRight}
+            style={{ y: y1 }}
+          >
             <div className="bg-gray-900 rounded-xl border border-gray-800 overflow-hidden">
               <div className="flex items-start gap-3 p-4 border-b border-gray-800">
                 <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center flex-shrink-0">
@@ -68,63 +94,103 @@ export function ProblemSections() {
                 </a>
               </div>
             </div>
-          </div>
+          </motion.div>
         </div>
       </section>
 
       <section className="max-w-6xl mx-auto">
         <div className="grid md:grid-cols-2 gap-12 items-center">
-          <div className="order-2 md:order-1">
+          <motion.div
+            className="order-2 md:order-1"
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.3 }}
+            variants={slideInLeft}
+            style={{ y: y2 }}
+          >
             <img src="/image copy.png" alt="Autoresponse timeline" className="w-full rounded-lg shadow-lg" />
-          </div>
-          <div className="order-1 md:order-2">
-            <div className="text-sm font-bold text-blue-600 mb-4 tracking-wide">UNDERSTAND WHY CODE EXISTS</div>
-            <p className="text-lg text-gray-600 mb-6 leading-relaxed">
+          </motion.div>
+          <motion.div
+            className="order-1 md:order-2"
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.3 }}
+            variants={staggerContainer}
+          >
+            <motion.div
+              className="text-sm font-bold text-blue-600 mb-4 tracking-wide"
+              variants={staggerItem}
+            >
+              UNDERSTAND WHY CODE EXISTS
+            </motion.div>
+            <motion.p
+              className="text-lg text-gray-600 mb-6 leading-relaxed"
+              variants={staggerItem}
+            >
               Click any AI-generated line to see the original prompt and get an instant explanation. Tracy captures the full context of how code came to be. It's like Git Blame, but for AI.
-            </p>
-            <ul className="space-y-3 text-gray-700">
-              <li className="flex gap-3">
+            </motion.p>
+            <motion.ul className="space-y-3 text-gray-700" variants={staggerContainer}>
+              <motion.li className="flex gap-3" variants={staggerItem}>
                 <CheckCircle2 className="text-blue-600 flex-shrink-0" size={20} />
                 <span>View original prompts that created code</span>
-              </li>
-              <li className="flex gap-3">
+              </motion.li>
+              <motion.li className="flex gap-3" variants={staggerItem}>
                 <CheckCircle2 className="text-blue-600 flex-shrink-0" size={20} />
                 <span>Get instant explanations from the AI</span>
-              </li>
-              <li className="flex gap-3">
+              </motion.li>
+              <motion.li className="flex gap-3" variants={staggerItem}>
                 <CheckCircle2 className="text-blue-600 flex-shrink-0" size={20} />
                 <span>Understand AI reasoning and decisions</span>
-              </li>
-            </ul>
-          </div>
+              </motion.li>
+            </motion.ul>
+          </motion.div>
         </div>
       </section>
 
       <section className="max-w-6xl mx-auto">
         <div className="grid md:grid-cols-2 gap-12 items-center">
-          <div>
-            <div className="text-sm font-bold text-blue-600 mb-4 tracking-wide">MASTER YOUR AI CODING</div>
-            <p className="text-lg text-gray-600 mb-6 leading-relaxed">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.3 }}
+            variants={staggerContainer}
+          >
+            <motion.div
+              className="text-sm font-bold text-blue-600 mb-4 tracking-wide"
+              variants={staggerItem}
+            >
+              MASTER YOUR AI CODING
+            </motion.div>
+            <motion.p
+              className="text-lg text-gray-600 mb-6 leading-relaxed"
+              variants={staggerItem}
+            >
               See which prompts work best across your team. Tracy tracks prompt effectiveness, helping you identify patterns that lead to high-quality code. Learn from your team's best practices.
-            </p>
-            <ul className="space-y-3 text-gray-700">
-              <li className="flex gap-3">
+            </motion.p>
+            <motion.ul className="space-y-3 text-gray-700" variants={staggerContainer}>
+              <motion.li className="flex gap-3" variants={staggerItem}>
                 <CheckCircle2 className="text-blue-600 flex-shrink-0" size={20} />
                 <span>Track which prompts generate the best code</span>
-              </li>
-              <li className="flex gap-3">
+              </motion.li>
+              <motion.li className="flex gap-3" variants={staggerItem}>
                 <CheckCircle2 className="text-blue-600 flex-shrink-0" size={20} />
                 <span>Learn from your team's top performers</span>
-              </li>
-              <li className="flex gap-3">
+              </motion.li>
+              <motion.li className="flex gap-3" variants={staggerItem}>
                 <CheckCircle2 className="text-blue-600 flex-shrink-0" size={20} />
                 <span>Improve AI output quality over time</span>
-              </li>
-            </ul>
-          </div>
-          <div>
+              </motion.li>
+            </motion.ul>
+          </motion.div>
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.3 }}
+            variants={slideInRight}
+            style={{ y: y1 }}
+          >
             <img src="/image copy copy copy.png" alt="Top Performing Prompts" className="w-full rounded-lg shadow-lg" />
-          </div>
+          </motion.div>
         </div>
       </section>
     </div>

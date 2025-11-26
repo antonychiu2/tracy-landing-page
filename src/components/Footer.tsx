@@ -1,9 +1,18 @@
+import { motion } from 'framer-motion';
+import { staggerContainer, staggerItem } from '../utils/animations';
+
 export function Footer() {
   return (
     <footer className="bg-gray-900 text-gray-300 py-16 px-4">
       <div className="max-w-6xl mx-auto">
-        <div className="grid md:grid-cols-4 gap-12 mb-12">
-          <div>
+        <motion.div
+          className="grid md:grid-cols-4 gap-12 mb-12"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
+          variants={staggerContainer}
+        >
+          <motion.div variants={staggerItem}>
             <h4 className="font-bold text-white mb-4">AI Tools</h4>
             <ul className="space-y-3 text-sm">
               <li><a href="#" className="hover:text-white transition-colors">Cursor</a></li>
@@ -12,8 +21,8 @@ export function Footer() {
               <li><a href="#" className="hover:text-white transition-colors">GitHub Copilot</a></li>
               <li><a href="#" className="hover:text-white transition-colors">Gemini</a></li>
             </ul>
-          </div>
-          <div>
+          </motion.div>
+          <motion.div variants={staggerItem}>
             <h4 className="font-bold text-white mb-4">Version Control</h4>
             <ul className="space-y-3 text-sm">
               <li><a href="#" className="hover:text-white transition-colors">GitHub</a></li>
@@ -21,8 +30,8 @@ export function Footer() {
               <li><a href="#" className="hover:text-white transition-colors">Bitbucket</a></li>
               <li><a href="#" className="hover:text-white transition-colors">Azure DevOps</a></li>
             </ul>
-          </div>
-          <div>
+          </motion.div>
+          <motion.div variants={staggerItem}>
             <h4 className="font-bold text-white mb-4">IDEs</h4>
             <ul className="space-y-3 text-sm">
               <li><a href="#" className="hover:text-white transition-colors">VS Code</a></li>
@@ -31,8 +40,8 @@ export function Footer() {
               <li><a href="#" className="hover:text-white transition-colors">Vim</a></li>
               <li><a href="#" className="hover:text-white transition-colors">Emacs</a></li>
             </ul>
-          </div>
-          <div>
+          </motion.div>
+          <motion.div variants={staggerItem}>
             <h4 className="font-bold text-white mb-4">Contact</h4>
             <ul className="space-y-3 text-sm">
               <li><a href="mailto:hello@tracy.dev" className="hover:text-white transition-colors">hello@tracy.dev</a></li>
@@ -40,8 +49,8 @@ export function Footer() {
               <li><a href="#" className="hover:text-white transition-colors">GitHub</a></li>
               <li><a href="#" className="hover:text-white transition-colors">X (Twitter)</a></li>
             </ul>
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
 
         <div className="border-t border-gray-800 pt-8">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-sm">

@@ -1,4 +1,6 @@
+import { motion } from 'framer-motion';
 import { Code2, GitBranch, Eye, Lightbulb } from 'lucide-react';
+import { fadeInUp, scaleIn, staggerContainer, staggerItem } from '../utils/animations';
 
 export function HowItWorks() {
   const steps = [
@@ -31,20 +33,38 @@ export function HowItWorks() {
   return (
     <section id="how-it-works" className="py-24 px-4 bg-gray-50">
       <div className="max-w-6xl mx-auto">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+        <motion.div
+          className="text-center mb-16"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.3 }}
+          variants={staggerContainer}
+        >
+          <motion.h2
+            className="text-4xl md:text-5xl font-bold text-gray-900 mb-4"
+            variants={fadeInUp}
+          >
             HOW IT WORKS
-          </h2>
-          <p className="text-lg text-gray-600">
+          </motion.h2>
+          <motion.p
+            className="text-lg text-gray-600"
+            variants={fadeInUp}
+          >
             Tracy integrates just as it's part of your workflow—no changes needed
-          </p>
-        </div>
+          </motion.p>
+        </motion.div>
 
-        <div className="grid md:grid-cols-4 gap-8">
+        <motion.div
+          className="grid md:grid-cols-4 gap-8"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
+          variants={staggerContainer}
+        >
           {steps.map((step, idx) => {
             const Icon = step.icon;
             return (
-              <div key={idx} className="relative">
+              <motion.div key={idx} className="relative" variants={scaleIn}>
                 <div className="flex flex-col items-center">
                   <div className="mb-4">
                     <Icon className="text-blue-600" size={32} />
@@ -66,33 +86,48 @@ export function HowItWorks() {
                 {idx < steps.length - 1 && (
                   <div className="hidden md:block absolute top-10 -right-4 w-8 h-0.5 bg-gradient-to-r from-blue-600 to-transparent" />
                 )}
-              </div>
+              </motion.div>
             );
           })}
-        </div>
+        </motion.div>
 
-        <div className="mt-20 p-12">
-          <h3 className="text-2xl md:text-3xl font-bold text-gray-900 mb-6">
+        <motion.div
+          className="mt-20 p-12"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.3 }}
+          variants={staggerContainer}
+        >
+          <motion.h3
+            className="text-2xl md:text-3xl font-bold text-gray-900 mb-6"
+            variants={fadeInUp}
+          >
             BUILT FOR FAST-MOVING TEAMS
-          </h3>
-          <p className="text-lg text-gray-600 leading-relaxed mb-8">
+          </motion.h3>
+          <motion.p
+            className="text-lg text-gray-600 leading-relaxed mb-8"
+            variants={fadeInUp}
+          >
             Tracy is designed for lean developer teams shipping with AI. Get complete visibility without enterprise complexity.
-          </p>
-          <div className="grid md:grid-cols-3 gap-8">
-            <div>
+          </motion.p>
+          <motion.div
+            className="grid md:grid-cols-3 gap-8"
+            variants={staggerContainer}
+          >
+            <motion.div variants={staggerItem}>
               <div className="text-sm font-bold text-blue-600 mb-3 tracking-wide">LIGHTWEIGHT</div>
               <p className="text-gray-600">Minimal overhead, maximum clarity. Works seamlessly with your existing workflow.</p>
-            </div>
-            <div>
+            </motion.div>
+            <motion.div variants={staggerItem}>
               <div className="text-sm font-bold text-blue-600 mb-3 tracking-wide">ACTIONABLE</div>
               <p className="text-gray-600">Every metric helps you make better code review decisions faster.</p>
-            </div>
-            <div>
+            </motion.div>
+            <motion.div variants={staggerItem}>
               <div className="text-sm font-bold text-blue-600 mb-3 tracking-wide">DEVELOPER-FIRST</div>
               <p className="text-gray-600">Built by developers for developers. We understand your workflow.</p>
-            </div>
-          </div>
-        </div>
+            </motion.div>
+          </motion.div>
+        </motion.div>
       </div>
     </section>
   );

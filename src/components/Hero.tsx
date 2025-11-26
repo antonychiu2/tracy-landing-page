@@ -1,6 +1,8 @@
 import { useState } from 'react';
+import { motion } from 'framer-motion';
 import { supabase } from '../lib/supabase';
 import { Check, AlertCircle, Sparkles } from 'lucide-react';
+import { fadeInUp, scaleIn, staggerContainer, staggerItem } from '../utils/animations';
 
 type FormState = 'idle' | 'loading' | 'success' | 'error';
 
@@ -48,25 +50,65 @@ export function Hero() {
   return (
     <section className="relative min-h-screen bg-gray-900 flex items-center justify-center px-4 pt-24 pb-16">
       <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute w-96 h-96 -top-48 -left-48 bg-blue-500/10 rounded-full blur-3xl" />
-        <div className="absolute w-96 h-96 -bottom-48 -right-48 bg-blue-500/10 rounded-full blur-3xl" />
+        <motion.div
+          className="absolute w-96 h-96 -top-48 -left-48 bg-blue-500/10 rounded-full blur-3xl"
+          animate={{
+            y: [0, 30, 0],
+            scale: [1, 1.1, 1]
+          }}
+          transition={{
+            duration: 8,
+            repeat: Infinity,
+            ease: "easeInOut"
+          }}
+        />
+        <motion.div
+          className="absolute w-96 h-96 -bottom-48 -right-48 bg-blue-500/10 rounded-full blur-3xl"
+          animate={{
+            y: [0, -30, 0],
+            scale: [1, 1.1, 1]
+          }}
+          transition={{
+            duration: 8,
+            repeat: Infinity,
+            ease: "easeInOut",
+            delay: 1
+          }}
+        />
       </div>
 
-      <div className="max-w-4xl mx-auto text-center relative z-10">
-        <div className="inline-flex items-center gap-2 px-4 py-2 bg-blue-500/10 border border-blue-500/20 rounded-full text-blue-400 text-sm font-medium mb-8">
+      <motion.div
+        className="max-w-4xl mx-auto text-center relative z-10"
+        variants={staggerContainer}
+        initial="hidden"
+        animate="visible"
+      >
+        <motion.div
+          className="inline-flex items-center gap-2 px-4 py-2 bg-blue-500/10 border border-blue-500/20 rounded-full text-blue-400 text-sm font-medium mb-8"
+          variants={scaleIn}
+        >
           <Sparkles size={16} />
           <span>AI-Powered Developer Analytics</span>
-        </div>
+        </motion.div>
 
-        <h1 className="text-5xl md:text-7xl font-bold text-white mb-6 tracking-tight leading-tight">
+        <motion.h1
+          className="text-5xl md:text-7xl font-bold text-white mb-6 tracking-tight leading-tight"
+          variants={fadeInUp}
+        >
           Finally See What AI<br />Is Really Doing in<br />Your Codebase
-        </h1>
+        </motion.h1>
 
-        <p className="text-lg md:text-xl text-gray-400 mb-12 leading-relaxed max-w-2xl mx-auto">
+        <motion.p
+          className="text-lg md:text-xl text-gray-400 mb-12 leading-relaxed max-w-2xl mx-auto"
+          variants={fadeInUp}
+        >
           Track every AI-generated line, understand prompts, and optimize your team's AI coding workflow
-        </p>
+        </motion.p>
 
-        <div className="max-w-md mx-auto">
+        <motion.div
+          className="max-w-md mx-auto"
+          variants={staggerItem}
+        >
           {formState === 'success' ? (
             <div className="flex items-center gap-3 p-4 bg-green-500/10 border border-green-500/20 rounded-lg mb-4">
               <Check className="text-green-400 flex-shrink-0" size={20} />
@@ -105,8 +147,8 @@ export function Hero() {
               </p>
             </form>
           )}
-        </div>
-      </div>
+        </motion.div>
+      </motion.div>
     </section>
   );
 }

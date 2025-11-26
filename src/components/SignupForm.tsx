@@ -1,6 +1,8 @@
 import { useState, useRef } from 'react';
+import { motion } from 'framer-motion';
 import { supabase, BetaSignup } from '../lib/supabase';
 import { Check, AlertCircle } from 'lucide-react';
+import { fadeInUp, scaleIn, staggerContainer } from '../utils/animations';
 
 interface SignupFormProps {
   forwardRef?: React.RefObject<HTMLDivElement>;
@@ -120,16 +122,34 @@ export function SignupForm({ forwardRef }: SignupFormProps) {
       className="py-24 px-4 bg-white"
     >
       <div className="max-w-2xl mx-auto">
-        <div className="text-center mb-12">
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+        <motion.div
+          className="text-center mb-12"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.3 }}
+          variants={staggerContainer}
+        >
+          <motion.h2
+            className="text-4xl md:text-5xl font-bold text-gray-900 mb-4"
+            variants={fadeInUp}
+          >
             Ship with confidence
-          </h2>
-          <p className="text-lg text-gray-600">
+          </motion.h2>
+          <motion.p
+            className="text-lg text-gray-600"
+            variants={fadeInUp}
+          >
             Sign up for early access to Tracy
-          </p>
-        </div>
+          </motion.p>
+        </motion.div>
 
-        <div className="bg-white rounded-lg border border-gray-200 shadow-sm p-8">
+        <motion.div
+          className="bg-white rounded-lg border border-gray-200 shadow-sm p-8"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.3 }}
+          variants={scaleIn}
+        >
           <form ref={formRef} onSubmit={handleSubmit} className="space-y-6">
             <div>
               <label htmlFor="email" className="block text-sm font-semibold text-gray-900 mb-2">
@@ -227,7 +247,7 @@ export function SignupForm({ forwardRef }: SignupFormProps) {
               We respect your privacy. Unsubscribe at any time.
             </p>
           </form>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

@@ -1,4 +1,6 @@
+import { motion } from 'framer-motion';
 import { Code2, GitBranch, Terminal, Shield } from 'lucide-react';
+import { fadeInUp, scaleIn, staggerContainer, staggerItem } from '../utils/animations';
 
 export function Integrations() {
   const integrations = {
@@ -27,22 +29,42 @@ export function Integrations() {
   return (
     <section className="py-24 px-4 bg-gray-50">
       <div className="max-w-6xl mx-auto">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+        <motion.div
+          className="text-center mb-16"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.3 }}
+          variants={staggerContainer}
+        >
+          <motion.h2
+            className="text-4xl md:text-5xl font-bold text-gray-900 mb-4"
+            variants={fadeInUp}
+          >
             Tracy integrates with the tools you're already using.
-          </h2>
-          <p className="text-lg text-gray-600">
+          </motion.h2>
+          <motion.p
+            className="text-lg text-gray-600"
+            variants={fadeInUp}
+          >
             No need to change your development process
-          </p>
-        </div>
+          </motion.p>
+        </motion.div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <motion.div
+          className="grid md:grid-cols-2 lg:grid-cols-4 gap-8"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
+          variants={staggerContainer}
+        >
           {Object.values(integrations).map((category, idx) => {
             const Icon = category.icon;
             return (
-              <div
+              <motion.div
                 key={idx}
-                className="bg-white rounded-lg border border-gray-200 p-6 hover:shadow-md transition-shadow"
+                className="bg-white rounded-lg border border-gray-200 p-6 transition-shadow"
+                variants={scaleIn}
+                whileHover={{ y: -5, shadow: "0 10px 30px rgba(0,0,0,0.1)" }}
               >
                 <div className="flex items-center gap-3 mb-4">
                   <div className="p-2 bg-blue-50 rounded-lg">
@@ -63,10 +85,10 @@ export function Integrations() {
                     </li>
                   ))}
                 </ul>
-              </div>
+              </motion.div>
             );
           })}
-        </div>
+        </motion.div>
       </div>
     </section>
   );
