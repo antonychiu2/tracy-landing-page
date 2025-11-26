@@ -17,7 +17,7 @@ export function Integrations() {
     ides: {
       title: 'IDEs',
       icon: Terminal,
-      items: ['VS Code', 'Cursor', 'JetBrains', 'Vim', 'Emacs'],
+      items: ['VS Code', 'Cursor'],
     },
     security: {
       title: 'Security Tools',
