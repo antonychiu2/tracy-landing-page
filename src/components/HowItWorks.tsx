@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Code2, GitBranch, Eye, Lightbulb } from 'lucide-react';
+import { Code2, GitBranch, Eye, Lightbulb, Feather, Zap, Users } from 'lucide-react';
 import { fadeInUp, scaleIn, staggerContainer, staggerItem } from '../utils/animations';
 
 export function HowItWorks() {
@@ -95,41 +95,135 @@ export function HowItWorks() {
         </motion.div>
 
         <motion.div
-          className="mt-24 bg-white rounded-2xl p-12 shadow-sm border border-gray-100"
+          className="relative mt-24 rounded-3xl p-16 md:p-20 overflow-hidden"
+          style={{
+            background: 'linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%)'
+          }}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.3 }}
           variants={staggerContainer}
         >
-          <motion.h3
-            className="text-3xl font-bold text-gray-900 mb-4 text-center"
-            variants={fadeInUp}
-          >
-            BUILT FOR FAST-MOVING TEAMS
-          </motion.h3>
-          <motion.p
-            className="text-lg text-gray-600 leading-relaxed mb-8 text-center max-w-3xl mx-auto"
-            variants={fadeInUp}
-          >
-            Tracy is designed for lean developer teams shipping with AI. Get complete visibility without enterprise complexity.
-          </motion.p>
+          {/* Animated background grid */}
+          <div className="absolute inset-0 opacity-10">
+            <div className="absolute inset-0" style={{
+              backgroundImage: 'linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)',
+              backgroundSize: '50px 50px'
+            }} />
+          </div>
+
+          {/* Floating gradient orbs */}
           <motion.div
-            className="grid md:grid-cols-3 gap-8 mt-10"
-            variants={staggerContainer}
-          >
-            <motion.div variants={staggerItem} className="text-center">
-              <div className="text-sm font-bold text-blue-600 mb-2 tracking-wide">LIGHTWEIGHT</div>
-              <p className="text-gray-600 text-sm">Minimal overhead, maximum clarity. Works seamlessly with your existing workflow.</p>
+            className="absolute top-0 right-0 w-96 h-96 rounded-full opacity-20 blur-3xl"
+            style={{ background: 'radial-gradient(circle, #00d4ff 0%, transparent 70%)' }}
+            animate={{
+              y: [0, -30, 0],
+              x: [0, 20, 0],
+            }}
+            transition={{
+              duration: 8,
+              repeat: Infinity,
+              ease: "easeInOut"
+            }}
+          />
+          <motion.div
+            className="absolute bottom-0 left-0 w-96 h-96 rounded-full opacity-20 blur-3xl"
+            style={{ background: 'radial-gradient(circle, #ff6b6b 0%, transparent 70%)' }}
+            animate={{
+              y: [0, 30, 0],
+              x: [0, -20, 0],
+            }}
+            transition={{
+              duration: 10,
+              repeat: Infinity,
+              ease: "easeInOut"
+            }}
+          />
+
+          <div className="relative z-10">
+            <motion.h3
+              className="text-4xl md:text-6xl font-bold mb-6 text-center leading-tight"
+              style={{
+                background: 'linear-gradient(135deg, #00d4ff 0%, #00ff88 50%, #00d4ff 100%)',
+                backgroundSize: '200% 200%',
+                WebkitBackgroundClip: 'text',
+                WebkitTextFillColor: 'transparent',
+                backgroundClip: 'text'
+              }}
+              variants={fadeInUp}
+              animate={{
+                backgroundPosition: ['0% 50%', '100% 50%', '0% 50%']
+              }}
+              transition={{
+                duration: 5,
+                repeat: Infinity,
+                ease: "linear"
+              }}
+            >
+              BUILT FOR FAST-MOVING TEAMS
+            </motion.h3>
+            <motion.p
+              className="text-xl md:text-2xl text-gray-300 leading-relaxed mb-16 text-center max-w-4xl mx-auto"
+              variants={fadeInUp}
+            >
+              Tracy is designed for <span className="text-white font-semibold">lean developer teams</span> shipping with AI. Get <span className="text-white font-semibold">complete visibility</span> without enterprise complexity.
+            </motion.p>
+            <motion.div
+              className="grid md:grid-cols-3 gap-8"
+              variants={staggerContainer}
+            >
+              <motion.div
+                variants={staggerItem}
+                whileHover={{ y: -8, scale: 1.02 }}
+                className="relative group"
+              >
+                <div className="relative bg-gradient-to-br from-gray-800/50 to-gray-900/50 backdrop-blur-sm rounded-2xl p-8 border border-cyan-500/20 hover:border-cyan-500/50 transition-all duration-300 h-full">
+                  <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/5 to-transparent rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                  <div className="relative z-10">
+                    <div className="w-16 h-16 bg-gradient-to-br from-cyan-500 to-cyan-600 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                      <Feather className="text-white" size={32} strokeWidth={2} />
+                    </div>
+                    <div className="text-lg font-bold text-cyan-400 mb-3 tracking-wide">LIGHTWEIGHT</div>
+                    <p className="text-gray-300 text-base leading-relaxed">Minimal overhead, maximum clarity. Works seamlessly with your existing workflow.</p>
+                  </div>
+                </div>
+              </motion.div>
+
+              <motion.div
+                variants={staggerItem}
+                whileHover={{ y: -8, scale: 1.02 }}
+                className="relative group"
+              >
+                <div className="relative bg-gradient-to-br from-gray-800/50 to-gray-900/50 backdrop-blur-sm rounded-2xl p-8 border border-orange-500/20 hover:border-orange-500/50 transition-all duration-300 h-full">
+                  <div className="absolute inset-0 bg-gradient-to-br from-orange-500/5 to-transparent rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                  <div className="relative z-10">
+                    <div className="w-16 h-16 bg-gradient-to-br from-orange-500 to-orange-600 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                      <Zap className="text-white" size={32} strokeWidth={2} />
+                    </div>
+                    <div className="text-lg font-bold text-orange-400 mb-3 tracking-wide">ACTIONABLE</div>
+                    <p className="text-gray-300 text-base leading-relaxed">Every metric helps you make better code review decisions faster.</p>
+                  </div>
+                </div>
+              </motion.div>
+
+              <motion.div
+                variants={staggerItem}
+                whileHover={{ y: -8, scale: 1.02 }}
+                className="relative group"
+              >
+                <div className="relative bg-gradient-to-br from-gray-800/50 to-gray-900/50 backdrop-blur-sm rounded-2xl p-8 border border-green-500/20 hover:border-green-500/50 transition-all duration-300 h-full">
+                  <div className="absolute inset-0 bg-gradient-to-br from-green-500/5 to-transparent rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                  <div className="relative z-10">
+                    <div className="w-16 h-16 bg-gradient-to-br from-green-500 to-green-600 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                      <Users className="text-white" size={32} strokeWidth={2} />
+                    </div>
+                    <div className="text-lg font-bold text-green-400 mb-3 tracking-wide">DEVELOPER-FIRST</div>
+                    <p className="text-gray-300 text-base leading-relaxed">Built by developers for developers. We understand your workflow.</p>
+                  </div>
+                </div>
+              </motion.div>
             </motion.div>
-            <motion.div variants={staggerItem} className="text-center">
-              <div className="text-sm font-bold text-blue-600 mb-2 tracking-wide">ACTIONABLE</div>
-              <p className="text-gray-600 text-sm">Every metric helps you make better code review decisions faster.</p>
-            </motion.div>
-            <motion.div variants={staggerItem} className="text-center">
-              <div className="text-sm font-bold text-blue-600 mb-2 tracking-wide">DEVELOPER-FIRST</div>
-              <p className="text-gray-600 text-sm">Built by developers for developers. We understand your workflow.</p>
-            </motion.div>
-          </motion.div>
+          </div>
         </motion.div>
       </div>
     </section>
