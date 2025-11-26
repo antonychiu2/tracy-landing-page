@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { supabase, BetaSignup } from '../lib/supabase';
 import { Check, AlertCircle } from 'lucide-react';
 import { fadeInUp, scaleIn, staggerContainer } from '../utils/animations';
+import { getReferralCode, clearReferralCode } from '../utils/referralTracking';
 
 interface SignupFormProps {
   forwardRef?: React.RefObject<HTMLDivElement>;
@@ -12,6 +13,7 @@ type FormState = 'idle' | 'loading' | 'success' | 'error';
 
 export function SignupForm({ forwardRef }: SignupFormProps) {
   const [email, setEmail] = useState('');
+  const [firstName, setFirstName] = useState('');
   const [companyName, setCompanyName] = useState('');
   const [teamSize, setTeamSize] = useState('');
   const [preferredIde, setPreferredIde] = useState('');
@@ -76,11 +78,15 @@ export function SignupForm({ forwardRef }: SignupFormProps) {
     setLastSubmitTime(Date.now());
 
     try {
+      const referralCode = getReferralCode();
+
       const signupData: BetaSignup = {
         email: sanitizeInput(email).toLowerCase(),
+        first_name: sanitizeInput(firstName) || undefined,
         company_name: sanitizeInput(companyName) || undefined,
         team_size: teamSize || undefined,
         preferred_ide: preferredIde || undefined,
+        referred_by: referralCode || undefined,
       };
 
       const { error } = await supabase
@@ -104,9 +110,11 @@ export function SignupForm({ forwardRef }: SignupFormProps) {
       setFormState('success');
       setSuccessMessage('Welcome to the Tracy beta! Check your email for next steps.');
       setEmail('');
+      setFirstName('');
       setCompanyName('');
       setTeamSize('');
       setPreferredIde('');
+      clearReferralCode();
 
       setTimeout(() => {
         setFormState('idle');
@@ -136,13 +144,13 @@ export function SignupForm({ forwardRef }: SignupFormProps) {
             className="text-4xl md:text-5xl font-bold text-gray-900 mb-4"
             variants={fadeInUp}
           >
-            Ship with confidence
+            Get early access
           </motion.h2>
           <motion.p
             className="text-lg text-gray-600"
             variants={fadeInUp}
           >
-            Sign up for early access to Tracy
+            Limited spots available
           </motion.p>
         </motion.div>
 
@@ -167,6 +175,21 @@ export function SignupForm({ forwardRef }: SignupFormProps) {
                 disabled={formState === 'loading'}
                 className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors disabled:bg-gray-50 disabled:text-gray-500"
                 required
+              />
+            </div>
+
+            <div>
+              <label htmlFor="first-name" className="block text-sm font-semibold text-gray-900 mb-2">
+                First name
+              </label>
+              <input
+                id="first-name"
+                type="text"
+                value={firstName}
+                onChange={(e) => setFirstName(e.target.value)}
+                placeholder="Your first name"
+                disabled={formState === 'loading'}
+                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors disabled:bg-gray-50 disabled:text-gray-500"
               />
             </div>
 

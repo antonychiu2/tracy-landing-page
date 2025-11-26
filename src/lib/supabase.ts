@@ -16,7 +16,9 @@ export const supabase = createClient(supabaseUrl, supabaseAnonKey, {
 
 export interface BetaSignup {
   email: string;
+  first_name?: string;
   company_name?: string;
   team_size?: string;
   preferred_ide?: string;
+  referred_by?: string;
 }
