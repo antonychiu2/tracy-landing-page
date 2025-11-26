@@ -27,7 +27,7 @@ export function Features() {
   ];
 
   return (
-    <section id="features" className="py-24 px-4 bg-white">
+    <section id="features" className="py-24 px-4 md:px-12 lg:px-20 xl:px-[100px] bg-white">
       <div className="max-w-6xl mx-auto">
         <motion.div
           className="text-center mb-16"

@@ -60,7 +60,7 @@ export function ProblemSections() {
 
   return (
     <div ref={containerRef} className="relative bg-gradient-to-b from-white via-gray-50 to-white">
-      <section ref={section1Ref} className="min-h-screen flex items-center justify-center px-4 py-24">
+      <section ref={section1Ref} className="min-h-screen flex items-center justify-center px-4 md:px-12 lg:px-20 xl:px-[100px] py-24">
         <div className="max-w-7xl mx-auto w-full">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <motion.div
@@ -160,7 +160,7 @@ export function ProblemSections() {
         </div>
       </section>
 
-      <section ref={section2Ref} className="min-h-screen flex items-center justify-center px-4 py-24 bg-gradient-to-b from-blue-50 to-white">
+      <section ref={section2Ref} className="min-h-screen flex items-center justify-center px-4 md:px-12 lg:px-20 xl:px-[100px] py-24 bg-gradient-to-b from-blue-50 to-white">
         <div className="max-w-7xl mx-auto w-full">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <motion.div
@@ -220,7 +220,7 @@ export function ProblemSections() {
         </div>
       </section>
 
-      <section ref={section3Ref} className="min-h-screen flex items-center justify-center px-4 py-24">
+      <section ref={section3Ref} className="min-h-screen flex items-center justify-center px-4 md:px-12 lg:px-20 xl:px-[100px] py-24">
         <div className="max-w-7xl mx-auto w-full">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <motion.div

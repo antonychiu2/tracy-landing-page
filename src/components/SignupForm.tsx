@@ -119,7 +119,7 @@ export function SignupForm({ forwardRef }: SignupFormProps) {
   return (
     <section
       ref={forwardRef}
-      className="py-24 px-4 bg-white"
+      className="py-24 px-4 md:px-12 lg:px-20 xl:px-[100px] bg-white"
     >
       <div className="max-w-2xl mx-auto">
         <motion.div

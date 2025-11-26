@@ -31,7 +31,7 @@ export function HowItWorks() {
   ];
 
   return (
-    <section id="how-it-works" className="py-24 px-4 bg-gray-50">
+    <section id="how-it-works" className="py-24 px-4 md:px-12 lg:px-20 xl:px-[100px] bg-gray-50">
       <div className="max-w-7xl mx-auto">
         <motion.div
           className="text-center mb-16"

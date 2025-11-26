@@ -48,7 +48,7 @@ export function Hero() {
   };
 
   return (
-    <section className="relative min-h-screen bg-gray-900 flex items-center justify-center px-4 pt-24 pb-16">
+    <section className="relative min-h-screen bg-gray-900 flex items-center justify-center px-4 md:px-12 lg:px-20 xl:px-[100px] pt-24 pb-16">
       <div className="absolute inset-0 overflow-hidden">
         <motion.div
           className="absolute w-96 h-96 -top-48 -left-48 bg-blue-500/10 rounded-full blur-3xl"
