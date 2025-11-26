@@ -270,7 +270,7 @@ export function SignupForm({ forwardRef }: SignupFormProps) {
             </button>
 
             <p className="text-xs text-gray-500 text-center">
-              We respect your privacy. Unsubscribe at any time.
+              Get early access. Limited spots available.
             </p>
           </form>
         </motion.div>
