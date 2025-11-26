@@ -74,42 +74,8 @@ export function ProblemSections() {
 
       <section className="max-w-6xl mx-auto">
         <div className="grid md:grid-cols-2 gap-12 items-center">
-          <div className="bg-gray-50 rounded-lg p-8 border border-gray-200 order-2 md:order-1">
-            <div className="text-sm font-bold text-gray-900 mb-6">Autoresponse</div>
-            <div className="space-y-4">
-              <div className="bg-white rounded-lg p-4 border border-gray-200">
-                <div className="flex items-start gap-3 mb-2">
-                  <div className="w-8 h-8 rounded-full bg-gray-200 flex-shrink-0" />
-                  <div className="flex-1">
-                    <div className="text-sm font-semibold text-gray-900">1. Commented on the code</div>
-                    <div className="text-xs text-gray-500 mt-1">Identified potential edge case</div>
-                  </div>
-                </div>
-                <div className="text-xs text-gray-400 mt-2">2 minutes ago</div>
-              </div>
-              <div className="bg-white rounded-lg p-4 border border-gray-200">
-                <div className="flex items-start gap-3 mb-2">
-                  <div className="w-8 h-8 rounded-full bg-blue-100 flex-shrink-0" />
-                  <div className="flex-1">
-                    <div className="text-sm font-semibold text-gray-900">2. Reviewed and approved</div>
-                    <div className="text-xs text-gray-500 mt-1">All checks passed</div>
-                  </div>
-                </div>
-                <div className="text-xs text-gray-400 mt-2">5 minutes ago</div>
-              </div>
-              <div className="bg-white rounded-lg p-4 border border-gray-200">
-                <div className="flex items-start gap-3 mb-2">
-                  <div className="w-8 h-8 rounded-full bg-green-100 flex-shrink-0 flex items-center justify-center">
-                    <CheckCircle2 size={16} className="text-green-600" />
-                  </div>
-                  <div className="flex-1">
-                    <div className="text-sm font-semibold text-gray-900">3. Merged to main</div>
-                    <div className="text-xs text-gray-500 mt-1">Deploy initiated</div>
-                  </div>
-                </div>
-                <div className="text-xs text-gray-400 mt-2">8 minutes ago</div>
-              </div>
-            </div>
+          <div className="order-2 md:order-1">
+            <img src="/image copy.png" alt="Autoresponse timeline" className="w-full rounded-lg shadow-lg" />
           </div>
           <div className="order-1 md:order-2">
             <div className="text-sm font-bold text-blue-600 mb-4 tracking-wide">UNDERSTAND WHY CODE EXISTS</div>
@@ -156,57 +122,8 @@ export function ProblemSections() {
               </li>
             </ul>
           </div>
-          <div className="bg-gray-50 rounded-lg p-8 border border-gray-200">
-            <div className="bg-white rounded-lg p-6 border border-gray-200">
-              <div className="text-sm font-bold text-gray-900 mb-6">Top Prompt Performers</div>
-              <div className="space-y-4">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 font-semibold">
-                      SK
-                    </div>
-                    <div>
-                      <div className="text-sm font-semibold text-gray-900">Sarah Kim</div>
-                      <div className="text-xs text-gray-500">156 prompts</div>
-                    </div>
-                  </div>
-                  <div className="text-right">
-                    <div className="text-sm font-bold text-green-600">92%</div>
-                    <div className="text-xs text-gray-500">success</div>
-                  </div>
-                </div>
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center text-green-600 font-semibold">
-                      MJ
-                    </div>
-                    <div>
-                      <div className="text-sm font-semibold text-gray-900">Mike Johnson</div>
-                      <div className="text-xs text-gray-500">203 prompts</div>
-                    </div>
-                  </div>
-                  <div className="text-right">
-                    <div className="text-sm font-bold text-green-600">88%</div>
-                    <div className="text-xs text-gray-500">success</div>
-                  </div>
-                </div>
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-full bg-purple-100 flex items-center justify-center text-purple-600 font-semibold">
-                      AL
-                    </div>
-                    <div>
-                      <div className="text-sm font-semibold text-gray-900">Alex Lee</div>
-                      <div className="text-xs text-gray-500">127 prompts</div>
-                    </div>
-                  </div>
-                  <div className="text-right">
-                    <div className="text-sm font-bold text-blue-600">85%</div>
-                    <div className="text-xs text-gray-500">success</div>
-                  </div>
-                </div>
-              </div>
-            </div>
+          <div>
+            <img src="/image.png" alt="Top Performing Prompts" className="w-full rounded-lg shadow-lg" />
           </div>
         </div>
       </section>
