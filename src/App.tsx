@@ -18,8 +18,8 @@ function App() {
     <div className="w-full">
       <Header />
       <Hero />
-      <ProblemSections />
       <Features />
+      <ProblemSections />
       <HowItWorks />
       <Integrations />
       <FAQ />
