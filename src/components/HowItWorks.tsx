@@ -71,25 +71,25 @@ export function HowItWorks() {
           })}
         </div>
 
-        <div className="mt-20 bg-gray-900 rounded-lg border border-gray-800 p-12">
-          <h3 className="text-2xl md:text-3xl font-bold text-white mb-6">
+        <div className="mt-20 p-12">
+          <h3 className="text-2xl md:text-3xl font-bold text-gray-900 mb-6">
             BUILT FOR FAST-MOVING TEAMS
           </h3>
-          <p className="text-lg text-gray-300 leading-relaxed mb-8">
+          <p className="text-lg text-gray-600 leading-relaxed mb-8">
             Tracy is designed for lean developer teams shipping with AI. Get complete visibility without enterprise complexity.
           </p>
           <div className="grid md:grid-cols-3 gap-8">
             <div>
-              <div className="text-sm font-bold text-blue-400 mb-3 tracking-wide">LIGHTWEIGHT</div>
-              <p className="text-gray-400">Minimal overhead, maximum clarity. Works seamlessly with your existing workflow.</p>
+              <div className="text-sm font-bold text-blue-600 mb-3 tracking-wide">LIGHTWEIGHT</div>
+              <p className="text-gray-600">Minimal overhead, maximum clarity. Works seamlessly with your existing workflow.</p>
             </div>
             <div>
-              <div className="text-sm font-bold text-blue-400 mb-3 tracking-wide">ACTIONABLE</div>
-              <p className="text-gray-400">Every metric helps you make better code review decisions faster.</p>
+              <div className="text-sm font-bold text-blue-600 mb-3 tracking-wide">ACTIONABLE</div>
+              <p className="text-gray-600">Every metric helps you make better code review decisions faster.</p>
             </div>
             <div>
-              <div className="text-sm font-bold text-blue-400 mb-3 tracking-wide">DEVELOPER-FIRST</div>
-              <p className="text-gray-400">Built by developers for developers. We understand your workflow.</p>
+              <div className="text-sm font-bold text-blue-600 mb-3 tracking-wide">DEVELOPER-FIRST</div>
+              <p className="text-gray-600">Built by developers for developers. We understand your workflow.</p>
             </div>
           </div>
         </div>
