@@ -274,7 +274,7 @@ export function ProblemSections() {
               style={{ scale: scale3, opacity: opacity3, y: y3 }}
             >
               <div className="absolute -inset-4 bg-gradient-to-r from-blue-500 to-purple-500 rounded-3xl opacity-20 blur-2xl"></div>
-              <img src="/image copy copy copy.png" alt="Top Performing Prompts" className="relative w-full rounded-2xl shadow-2xl" />
+              <img src="/image copy copy copy copy.png" alt="Top Performing Prompts" className="relative w-full rounded-2xl shadow-2xl" />
             </motion.div>
           </div>
         </div>
