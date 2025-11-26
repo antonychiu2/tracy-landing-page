@@ -27,11 +27,8 @@ export function Header({ onScrollToSignup }: HeaderProps) {
       }`}
     >
       <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
-        <div className={`flex items-center gap-2 font-bold text-xl transition-colors ${
-          isScrolled ? 'text-gray-900' : 'text-white'
-        }`}>
-          <div className="w-8 h-8 bg-blue-600 rounded-lg" />
-          Tracy
+        <div className="flex items-center gap-2">
+          <img src="/image.png" alt="Tracy" className="h-8" />
         </div>
 
         <nav className="hidden md:flex items-center gap-8">
