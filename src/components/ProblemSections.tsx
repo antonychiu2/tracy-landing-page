@@ -64,57 +64,57 @@ export function ProblemSections() {
         <div className="max-w-7xl mx-auto w-full">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <motion.div
+              className="relative order-2 lg:order-1"
+              style={{ scale: scale1, opacity: opacity1, y: y1 }}
+            >
+              <div className="absolute -inset-4 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-3xl opacity-20 blur-2xl"></div>
+              <img src="/image copy copy copy copy copy.png" alt="Understand why code exists" className="relative w-full rounded-2xl shadow-2xl" />
+            </motion.div>
+            <motion.div
+              className="order-1 lg:order-2 lg:pl-12"
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, amount: 0.3 }}
               variants={staggerContainer}
-              className="lg:pr-12"
             >
               <motion.div
                 className="inline-block px-4 py-2 bg-blue-100 rounded-full text-sm font-bold text-blue-600 mb-6 tracking-wide"
                 variants={staggerItem}
               >
-                MASTER YOUR AI CODING
+                UNDERSTAND WHY CODE EXISTS
               </motion.div>
               <motion.h2
                 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6 leading-tight"
                 variants={staggerItem}
               >
-                Learn from your team's best practices
+                Git Blame, but for AI
               </motion.h2>
               <motion.p
                 className="text-xl text-gray-600 mb-8 leading-relaxed"
                 variants={staggerItem}
               >
-                See which prompts work best across your team. Tracy tracks prompt effectiveness, helping you identify patterns that lead to high-quality code.
+                Click any AI-generated line to see the original prompt and get an instant explanation. Tracy captures the full context of how code came to be.
               </motion.p>
               <motion.ul className="space-y-4 text-gray-700" variants={staggerContainer}>
                 <motion.li className="flex gap-4" variants={staggerItem}>
                   <div className="flex-shrink-0 w-6 h-6 rounded-full bg-blue-100 flex items-center justify-center mt-1">
                     <CheckCircle2 className="text-blue-600" size={16} />
                   </div>
-                  <span className="text-lg">Track which prompts generate the best code</span>
+                  <span className="text-lg">View original prompts that created code</span>
                 </motion.li>
                 <motion.li className="flex gap-4" variants={staggerItem}>
                   <div className="flex-shrink-0 w-6 h-6 rounded-full bg-blue-100 flex items-center justify-center mt-1">
                     <CheckCircle2 className="text-blue-600" size={16} />
                   </div>
-                  <span className="text-lg">Learn from your team's top performers</span>
+                  <span className="text-lg">Get instant explanations from the AI</span>
                 </motion.li>
                 <motion.li className="flex gap-4" variants={staggerItem}>
                   <div className="flex-shrink-0 w-6 h-6 rounded-full bg-blue-100 flex items-center justify-center mt-1">
                     <CheckCircle2 className="text-blue-600" size={16} />
                   </div>
-                  <span className="text-lg">Improve AI output quality over time</span>
+                  <span className="text-lg">Understand AI reasoning and decisions</span>
                 </motion.li>
               </motion.ul>
-            </motion.div>
-            <motion.div
-              className="relative"
-              style={{ scale: scale1, opacity: opacity1, y: y1 }}
-            >
-              <div className="absolute -inset-4 bg-gradient-to-r from-blue-500 to-purple-500 rounded-3xl opacity-20 blur-2xl"></div>
-              <img src="/image copy copy copy copy.png" alt="Top Performing Prompts" className="relative w-full rounded-2xl shadow-2xl" />
             </motion.div>
           </div>
         </div>
@@ -224,57 +224,57 @@ export function ProblemSections() {
         <div className="max-w-7xl mx-auto w-full">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <motion.div
-              className="relative order-2 lg:order-1"
-              style={{ scale: scale3, opacity: opacity3, y: y3 }}
-            >
-              <div className="absolute -inset-4 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-3xl opacity-20 blur-2xl"></div>
-              <img src="/image copy copy copy copy copy.png" alt="Understand why code exists" className="relative w-full rounded-2xl shadow-2xl" />
-            </motion.div>
-            <motion.div
-              className="order-1 lg:order-2 lg:pl-12"
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, amount: 0.3 }}
               variants={staggerContainer}
+              className="lg:pr-12"
             >
               <motion.div
                 className="inline-block px-4 py-2 bg-blue-100 rounded-full text-sm font-bold text-blue-600 mb-6 tracking-wide"
                 variants={staggerItem}
               >
-                UNDERSTAND WHY CODE EXISTS
+                MASTER YOUR AI CODING
               </motion.div>
               <motion.h2
                 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6 leading-tight"
                 variants={staggerItem}
               >
-                Git Blame, but for AI
+                Learn from your team's best practices
               </motion.h2>
               <motion.p
                 className="text-xl text-gray-600 mb-8 leading-relaxed"
                 variants={staggerItem}
               >
-                Click any AI-generated line to see the original prompt and get an instant explanation. Tracy captures the full context of how code came to be.
+                See which prompts work best across your team. Tracy tracks prompt effectiveness, helping you identify patterns that lead to high-quality code.
               </motion.p>
               <motion.ul className="space-y-4 text-gray-700" variants={staggerContainer}>
                 <motion.li className="flex gap-4" variants={staggerItem}>
                   <div className="flex-shrink-0 w-6 h-6 rounded-full bg-blue-100 flex items-center justify-center mt-1">
                     <CheckCircle2 className="text-blue-600" size={16} />
                   </div>
-                  <span className="text-lg">View original prompts that created code</span>
+                  <span className="text-lg">Track which prompts generate the best code</span>
                 </motion.li>
                 <motion.li className="flex gap-4" variants={staggerItem}>
                   <div className="flex-shrink-0 w-6 h-6 rounded-full bg-blue-100 flex items-center justify-center mt-1">
                     <CheckCircle2 className="text-blue-600" size={16} />
                   </div>
-                  <span className="text-lg">Get instant explanations from the AI</span>
+                  <span className="text-lg">Learn from your team's top performers</span>
                 </motion.li>
                 <motion.li className="flex gap-4" variants={staggerItem}>
                   <div className="flex-shrink-0 w-6 h-6 rounded-full bg-blue-100 flex items-center justify-center mt-1">
                     <CheckCircle2 className="text-blue-600" size={16} />
                   </div>
-                  <span className="text-lg">Understand AI reasoning and decisions</span>
+                  <span className="text-lg">Improve AI output quality over time</span>
                 </motion.li>
               </motion.ul>
+            </motion.div>
+            <motion.div
+              className="relative"
+              style={{ scale: scale3, opacity: opacity3, y: y3 }}
+            >
+              <div className="absolute -inset-4 bg-gradient-to-r from-blue-500 to-purple-500 rounded-3xl opacity-20 blur-2xl"></div>
+              <img src="/image copy copy copy copy.png" alt="Top Performing Prompts" className="relative w-full rounded-2xl shadow-2xl" />
             </motion.div>
           </div>
         </div>
