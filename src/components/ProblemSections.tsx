@@ -123,7 +123,7 @@ export function ProblemSections() {
             </ul>
           </div>
           <div>
-            <img src="/image.png" alt="Top Performing Prompts" className="w-full rounded-lg shadow-lg" />
+            <img src="/image copy copy.png" alt="Top Performing Prompts" className="w-full rounded-lg shadow-lg" />
           </div>
         </div>
       </section>
