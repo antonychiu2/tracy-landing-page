@@ -22,7 +22,7 @@ export function Header({ onScrollToSignup }: HeaderProps) {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled
-          ? 'bg-white/95 backdrop-blur-sm shadow-sm'
+          ? 'bg-black/80 backdrop-blur-sm shadow-sm'
           : 'bg-transparent'
       }`}
     >
@@ -34,21 +34,13 @@ export function Header({ onScrollToSignup }: HeaderProps) {
         <nav className="hidden md:flex items-center gap-8">
           <a
             href="#features"
-            className={`transition-colors ${
-              isScrolled
-                ? 'text-gray-600 hover:text-gray-900'
-                : 'text-gray-300 hover:text-white'
-            }`}
+            className="text-gray-300 hover:text-white transition-colors"
           >
             Features
           </a>
           <a
             href="#how-it-works"
-            className={`transition-colors ${
-              isScrolled
-                ? 'text-gray-600 hover:text-gray-900'
-                : 'text-gray-300 hover:text-white'
-            }`}
+            className="text-gray-300 hover:text-white transition-colors"
           >
             How it works
           </a>
@@ -62,14 +54,12 @@ export function Header({ onScrollToSignup }: HeaderProps) {
 
         <button
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          className={`md:hidden p-2 rounded-lg transition-colors ${
-            isScrolled ? 'hover:bg-gray-100' : 'hover:bg-gray-800'
-          }`}
+          className="md:hidden p-2 rounded-lg transition-colors hover:bg-white/10"
         >
           {isMobileMenuOpen ? (
-            <X size={24} className={isScrolled ? 'text-gray-900' : 'text-white'} />
+            <X size={24} className="text-white" />
           ) : (
-            <Menu size={24} className={isScrolled ? 'text-gray-900' : 'text-white'} />
+            <Menu size={24} className="text-white" />
           )}
         </button>
       </div>
