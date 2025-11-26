@@ -147,7 +147,7 @@ export function Hero() {
               )}
 
               <p className="text-sm text-gray-500">
-                Get early access. Limited spots available.
+                Sign up now - Early access, for the first 100 spots
               </p>
             </form>
           )}
