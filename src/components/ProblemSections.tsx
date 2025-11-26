@@ -74,6 +74,66 @@ export function ProblemSections() {
                 className="inline-block px-4 py-2 bg-blue-100 rounded-full text-sm font-bold text-blue-600 mb-6 tracking-wide"
                 variants={staggerItem}
               >
+                MASTER YOUR AI CODING
+              </motion.div>
+              <motion.h2
+                className="text-4xl md:text-5xl font-bold text-gray-900 mb-6 leading-tight"
+                variants={staggerItem}
+              >
+                Learn from your team's best practices
+              </motion.h2>
+              <motion.p
+                className="text-xl text-gray-600 mb-8 leading-relaxed"
+                variants={staggerItem}
+              >
+                See which prompts work best across your team. Tracy tracks prompt effectiveness, helping you identify patterns that lead to high-quality code.
+              </motion.p>
+              <motion.ul className="space-y-4 text-gray-700" variants={staggerContainer}>
+                <motion.li className="flex gap-4" variants={staggerItem}>
+                  <div className="flex-shrink-0 w-6 h-6 rounded-full bg-blue-100 flex items-center justify-center mt-1">
+                    <CheckCircle2 className="text-blue-600" size={16} />
+                  </div>
+                  <span className="text-lg">Track which prompts generate the best code</span>
+                </motion.li>
+                <motion.li className="flex gap-4" variants={staggerItem}>
+                  <div className="flex-shrink-0 w-6 h-6 rounded-full bg-blue-100 flex items-center justify-center mt-1">
+                    <CheckCircle2 className="text-blue-600" size={16} />
+                  </div>
+                  <span className="text-lg">Learn from your team's top performers</span>
+                </motion.li>
+                <motion.li className="flex gap-4" variants={staggerItem}>
+                  <div className="flex-shrink-0 w-6 h-6 rounded-full bg-blue-100 flex items-center justify-center mt-1">
+                    <CheckCircle2 className="text-blue-600" size={16} />
+                  </div>
+                  <span className="text-lg">Improve AI output quality over time</span>
+                </motion.li>
+              </motion.ul>
+            </motion.div>
+            <motion.div
+              className="relative"
+              style={{ scale: scale1, opacity: opacity1, y: y1 }}
+            >
+              <div className="absolute -inset-4 bg-gradient-to-r from-blue-500 to-purple-500 rounded-3xl opacity-20 blur-2xl"></div>
+              <img src="/image copy copy copy copy.png" alt="Top Performing Prompts" className="relative w-full rounded-2xl shadow-2xl" />
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      <section ref={section2Ref} className="min-h-screen flex items-center justify-center px-4 md:px-12 lg:px-20 xl:px-[100px] py-24 bg-gradient-to-b from-blue-50 to-white">
+        <div className="max-w-7xl mx-auto w-full">
+          <div className="grid lg:grid-cols-2 gap-16 items-center">
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.3 }}
+              variants={staggerContainer}
+              className="lg:pr-12"
+            >
+              <motion.div
+                className="inline-block px-4 py-2 bg-blue-100 rounded-full text-sm font-bold text-blue-600 mb-6 tracking-wide"
+                variants={staggerItem}
+              >
                 STOP GUESSING IN CODE REVIEW
               </motion.div>
               <motion.h2
@@ -111,7 +171,7 @@ export function ProblemSections() {
             </motion.div>
             <motion.div
               className="relative"
-              style={{ scale: scale1, opacity: opacity1, y: y1 }}
+              style={{ scale: scale2, opacity: opacity2, y: y2 }}
             >
               <div className="bg-gray-900 rounded-2xl border border-gray-800 overflow-hidden shadow-2xl">
                 <div className="flex items-start gap-3 p-6 border-b border-gray-800">
@@ -160,12 +220,12 @@ export function ProblemSections() {
         </div>
       </section>
 
-      <section ref={section2Ref} className="min-h-screen flex items-center justify-center px-4 md:px-12 lg:px-20 xl:px-[100px] py-24 bg-gradient-to-b from-blue-50 to-white">
+      <section ref={section3Ref} className="min-h-screen flex items-center justify-center px-4 md:px-12 lg:px-20 xl:px-[100px] py-24">
         <div className="max-w-7xl mx-auto w-full">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <motion.div
               className="relative order-2 lg:order-1"
-              style={{ scale: scale2, opacity: opacity2, y: y2 }}
+              style={{ scale: scale3, opacity: opacity3, y: y3 }}
             >
               <div className="absolute -inset-4 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-3xl opacity-20 blur-2xl"></div>
               <img src="/image copy copy copy copy copy.png" alt="Understand why code exists" className="relative w-full rounded-2xl shadow-2xl" />
@@ -215,66 +275,6 @@ export function ProblemSections() {
                   <span className="text-lg">Understand AI reasoning and decisions</span>
                 </motion.li>
               </motion.ul>
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-      <section ref={section3Ref} className="min-h-screen flex items-center justify-center px-4 md:px-12 lg:px-20 xl:px-[100px] py-24">
-        <div className="max-w-7xl mx-auto w-full">
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
-            <motion.div
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.3 }}
-              variants={staggerContainer}
-              className="lg:pr-12"
-            >
-              <motion.div
-                className="inline-block px-4 py-2 bg-blue-100 rounded-full text-sm font-bold text-blue-600 mb-6 tracking-wide"
-                variants={staggerItem}
-              >
-                MASTER YOUR AI CODING
-              </motion.div>
-              <motion.h2
-                className="text-4xl md:text-5xl font-bold text-gray-900 mb-6 leading-tight"
-                variants={staggerItem}
-              >
-                Learn from your team's best practices
-              </motion.h2>
-              <motion.p
-                className="text-xl text-gray-600 mb-8 leading-relaxed"
-                variants={staggerItem}
-              >
-                See which prompts work best across your team. Tracy tracks prompt effectiveness, helping you identify patterns that lead to high-quality code.
-              </motion.p>
-              <motion.ul className="space-y-4 text-gray-700" variants={staggerContainer}>
-                <motion.li className="flex gap-4" variants={staggerItem}>
-                  <div className="flex-shrink-0 w-6 h-6 rounded-full bg-blue-100 flex items-center justify-center mt-1">
-                    <CheckCircle2 className="text-blue-600" size={16} />
-                  </div>
-                  <span className="text-lg">Track which prompts generate the best code</span>
-                </motion.li>
-                <motion.li className="flex gap-4" variants={staggerItem}>
-                  <div className="flex-shrink-0 w-6 h-6 rounded-full bg-blue-100 flex items-center justify-center mt-1">
-                    <CheckCircle2 className="text-blue-600" size={16} />
-                  </div>
-                  <span className="text-lg">Learn from your team's top performers</span>
-                </motion.li>
-                <motion.li className="flex gap-4" variants={staggerItem}>
-                  <div className="flex-shrink-0 w-6 h-6 rounded-full bg-blue-100 flex items-center justify-center mt-1">
-                    <CheckCircle2 className="text-blue-600" size={16} />
-                  </div>
-                  <span className="text-lg">Improve AI output quality over time</span>
-                </motion.li>
-              </motion.ul>
-            </motion.div>
-            <motion.div
-              className="relative"
-              style={{ scale: scale3, opacity: opacity3, y: y3 }}
-            >
-              <div className="absolute -inset-4 bg-gradient-to-r from-blue-500 to-purple-500 rounded-3xl opacity-20 blur-2xl"></div>
-              <img src="/image copy copy copy copy.png" alt="Top Performing Prompts" className="relative w-full rounded-2xl shadow-2xl" />
             </motion.div>
           </div>
         </div>
