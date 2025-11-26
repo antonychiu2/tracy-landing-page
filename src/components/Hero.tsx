@@ -29,10 +29,13 @@ export function Hero() {
         .select();
 
       if (error) {
+        console.error('Supabase error:', error);
         if (error.message.includes('duplicate') || error.message.includes('unique')) {
           setErrorMessage('This email is already registered');
+        } else if (error.message.includes('JWT')) {
+          setErrorMessage('Connection error. Please refresh the page and try again.');
         } else {
-          setErrorMessage('Something went wrong. Please try again.');
+          setErrorMessage(`Error: ${error.message}`);
         }
         setFormState('error');
         return;
@@ -42,7 +45,8 @@ export function Hero() {
       setEmail('');
       setTimeout(() => setFormState('idle'), 5000);
     } catch (err) {
-      setErrorMessage('Something went wrong. Please try again.');
+      console.error('Unexpected error:', err);
+      setErrorMessage(`Unexpected error: ${err instanceof Error ? err.message : 'Please try again'}`);
       setFormState('error');
     }
   };

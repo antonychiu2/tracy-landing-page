@@ -89,10 +89,13 @@ export function SignupForm({ forwardRef }: SignupFormProps) {
         .select();
 
       if (error) {
+        console.error('Supabase error:', error);
         if (error.message.includes('duplicate') || error.message.includes('unique')) {
           setErrorMessage('This email is already registered for beta access');
+        } else if (error.message.includes('JWT')) {
+          setErrorMessage('Connection error. Please refresh the page and try again.');
         } else {
-          setErrorMessage('Something went wrong. Please try again.');
+          setErrorMessage(`Error: ${error.message}`);
         }
         setFormState('error');
         return;
@@ -111,7 +114,7 @@ export function SignupForm({ forwardRef }: SignupFormProps) {
       }, 5000);
     } catch (err) {
       console.error('Signup error:', err);
-      setErrorMessage('Something went wrong. Please try again.');
+      setErrorMessage(`Unexpected error: ${err instanceof Error ? err.message : 'Please try again'}`);
       setFormState('error');
     }
   };
