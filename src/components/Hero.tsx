@@ -147,7 +147,7 @@ export function Hero() {
               )}
 
               <p className="text-sm text-gray-500">
-                Sign up and relax, easy to use and free for 100 users
+                Get early access. Limited spots available.
               </p>
             </form>
           )}
