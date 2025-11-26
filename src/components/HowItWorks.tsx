@@ -144,7 +144,7 @@ export function HowItWorks() {
             <motion.h3
               className="text-4xl md:text-6xl font-bold mb-6 text-center leading-tight"
               style={{
-                background: 'linear-gradient(135deg, #00d4ff 0%, #00ff88 50%, #00d4ff 100%)',
+                background: 'linear-gradient(135deg, #6C7AE5 0%, #8B96E8 50%, #6C7AE5 100%)',
                 backgroundSize: '200% 200%',
                 WebkitBackgroundClip: 'text',
                 WebkitTextFillColor: 'transparent',
@@ -177,13 +177,13 @@ export function HowItWorks() {
                 whileHover={{ y: -8, scale: 1.02 }}
                 className="relative group"
               >
-                <div className="relative bg-gradient-to-br from-gray-800/50 to-gray-900/50 backdrop-blur-sm rounded-2xl p-8 border border-cyan-500/20 hover:border-cyan-500/50 transition-all duration-300 h-full">
-                  <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/5 to-transparent rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                <div className="relative bg-gradient-to-br from-gray-800/50 to-gray-900/50 backdrop-blur-sm rounded-2xl p-8 border border-[#6C7AE5]/20 hover:border-[#6C7AE5]/50 transition-all duration-300 h-full">
+                  <div className="absolute inset-0 bg-gradient-to-br from-[#6C7AE5]/5 to-transparent rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                   <div className="relative z-10">
-                    <div className="w-16 h-16 bg-gradient-to-br from-cyan-500 to-cyan-600 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                    <div className="w-16 h-16 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300" style={{ background: '#6C7AE5' }}>
                       <Feather className="text-white" size={32} strokeWidth={2} />
                     </div>
-                    <div className="text-lg font-bold text-cyan-400 mb-3 tracking-wide">LIGHTWEIGHT</div>
+                    <div className="text-lg font-bold mb-3 tracking-wide" style={{ color: '#6C7AE5' }}>LIGHTWEIGHT</div>
                     <p className="text-gray-300 text-base leading-relaxed">Minimal overhead, maximum clarity. Works seamlessly with your existing workflow.</p>
                   </div>
                 </div>
@@ -194,13 +194,13 @@ export function HowItWorks() {
                 whileHover={{ y: -8, scale: 1.02 }}
                 className="relative group"
               >
-                <div className="relative bg-gradient-to-br from-gray-800/50 to-gray-900/50 backdrop-blur-sm rounded-2xl p-8 border border-orange-500/20 hover:border-orange-500/50 transition-all duration-300 h-full">
-                  <div className="absolute inset-0 bg-gradient-to-br from-orange-500/5 to-transparent rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                <div className="relative bg-gradient-to-br from-gray-800/50 to-gray-900/50 backdrop-blur-sm rounded-2xl p-8 border border-[#6C7AE5]/20 hover:border-[#6C7AE5]/50 transition-all duration-300 h-full">
+                  <div className="absolute inset-0 bg-gradient-to-br from-[#6C7AE5]/5 to-transparent rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                   <div className="relative z-10">
-                    <div className="w-16 h-16 bg-gradient-to-br from-orange-500 to-orange-600 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                    <div className="w-16 h-16 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300" style={{ background: '#6C7AE5' }}>
                       <Zap className="text-white" size={32} strokeWidth={2} />
                     </div>
-                    <div className="text-lg font-bold text-orange-400 mb-3 tracking-wide">ACTIONABLE</div>
+                    <div className="text-lg font-bold mb-3 tracking-wide" style={{ color: '#6C7AE5' }}>ACTIONABLE</div>
                     <p className="text-gray-300 text-base leading-relaxed">Every metric helps you make better code review decisions faster.</p>
                   </div>
                 </div>
@@ -211,13 +211,13 @@ export function HowItWorks() {
                 whileHover={{ y: -8, scale: 1.02 }}
                 className="relative group"
               >
-                <div className="relative bg-gradient-to-br from-gray-800/50 to-gray-900/50 backdrop-blur-sm rounded-2xl p-8 border border-green-500/20 hover:border-green-500/50 transition-all duration-300 h-full">
-                  <div className="absolute inset-0 bg-gradient-to-br from-green-500/5 to-transparent rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                <div className="relative bg-gradient-to-br from-gray-800/50 to-gray-900/50 backdrop-blur-sm rounded-2xl p-8 border border-[#6C7AE5]/20 hover:border-[#6C7AE5]/50 transition-all duration-300 h-full">
+                  <div className="absolute inset-0 bg-gradient-to-br from-[#6C7AE5]/5 to-transparent rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                   <div className="relative z-10">
-                    <div className="w-16 h-16 bg-gradient-to-br from-green-500 to-green-600 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                    <div className="w-16 h-16 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300" style={{ background: '#6C7AE5' }}>
                       <Users className="text-white" size={32} strokeWidth={2} />
                     </div>
-                    <div className="text-lg font-bold text-green-400 mb-3 tracking-wide">DEVELOPER-FIRST</div>
+                    <div className="text-lg font-bold mb-3 tracking-wide" style={{ color: '#6C7AE5' }}>DEVELOPER-FIRST</div>
                     <p className="text-gray-300 text-base leading-relaxed">Built by developers for developers. We understand your workflow.</p>
                   </div>
                 </div>
