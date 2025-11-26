@@ -1,11 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
 
-interface HeaderProps {
-  onScrollToSignup: () => void;
-}
-
-export function Header({ onScrollToSignup }: HeaderProps) {
+export function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
@@ -44,12 +40,6 @@ export function Header({ onScrollToSignup }: HeaderProps) {
           >
             How it works
           </a>
-          <button
-            onClick={onScrollToSignup}
-            className="px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition-colors"
-          >
-            Sign up
-          </button>
         </nav>
 
         <button
@@ -80,15 +70,6 @@ export function Header({ onScrollToSignup }: HeaderProps) {
           >
             How it works
           </a>
-          <button
-            onClick={() => {
-              onScrollToSignup();
-              setIsMobileMenuOpen(false);
-            }}
-            className="w-full px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition-colors"
-          >
-            Sign up
-          </button>
         </nav>
       )}
     </header>
