@@ -1,11 +1,8 @@
 import { motion } from 'framer-motion';
 import { Code2, GitBranch, Eye, Lightbulb, Feather, Zap, Users } from 'lucide-react';
-import { getAnimationVariants } from '../utils/animations';
-import { useIsSafari } from '../hooks/useBrowserDetection';
+import { fadeInUp, scaleIn, staggerContainer, staggerItem } from '../utils/animations';
 
 export function HowItWorks() {
-  const isSafari = useIsSafari();
-  const variants = getAnimationVariants(isSafari);
   const steps = [
     {
       number: 1,
@@ -40,18 +37,18 @@ export function HowItWorks() {
           className="text-center mb-16"
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, amount: isSafari ? 0.4 : 0.3 }}
-          variants={variants.staggerContainer}
+          viewport={{ once: true, amount: 0.3 }}
+          variants={staggerContainer}
         >
           <motion.h2
             className="text-4xl md:text-5xl font-bold text-gray-900 mb-4"
-            variants={variants.fadeInUp}
+            variants={fadeInUp}
           >
             HOW IT WORKS
           </motion.h2>
           <motion.p
             className="text-lg text-gray-600"
-            variants={variants.fadeInUp}
+            variants={fadeInUp}
           >
             Tracy integrates just as it's part of your workflow—no changes needed
           </motion.p>
@@ -61,15 +58,15 @@ export function HowItWorks() {
           className="grid md:grid-cols-4 gap-6"
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, amount: isSafari ? 0.4 : 0.2 }}
-          variants={variants.staggerContainer}
+          viewport={{ once: true, amount: 0.2 }}
+          variants={staggerContainer}
         >
           {steps.map((step, idx) => {
             const Icon = step.icon;
             return (
               <motion.div
                 key={idx}
-                variants={variants.scaleIn}
+                variants={scaleIn}
                 whileHover={{ y: -8, transition: { duration: 0.3 } }}
                 className="relative"
               >
@@ -104,8 +101,8 @@ export function HowItWorks() {
           }}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, amount: isSafari ? 0.4 : 0.3 }}
-          variants={variants.staggerContainer}
+          viewport={{ once: true, amount: 0.3 }}
+          variants={staggerContainer}
         >
           {/* Animated background grid */}
           <div className="absolute inset-0 opacity-10">
@@ -116,41 +113,37 @@ export function HowItWorks() {
           </div>
 
           {/* Floating gradient orbs */}
-          {!isSafari && (
-            <>
-              <motion.div
-                className="absolute top-0 right-0 w-96 h-96 rounded-full opacity-20 blur-3xl"
-                style={{ background: 'radial-gradient(circle, #00d4ff 0%, transparent 70%)' }}
-                animate={{
-                  y: [0, -30, 0],
-                  x: [0, 20, 0],
-                }}
-                transition={{
-                  duration: 8,
-                  repeat: Infinity,
-                  ease: "easeInOut"
-                }}
-              />
-              <motion.div
-                className="absolute bottom-0 left-0 w-96 h-96 rounded-full opacity-20 blur-3xl"
-                style={{ background: 'radial-gradient(circle, #ff6b6b 0%, transparent 70%)' }}
-                animate={{
-                  y: [0, 30, 0],
-                  x: [0, -20, 0],
-                }}
-                transition={{
-                  duration: 10,
-                  repeat: Infinity,
-                  ease: "easeInOut"
-                }}
-              />
-            </>
-          )}
+          <motion.div
+            className="absolute top-0 right-0 w-96 h-96 rounded-full opacity-20 blur-3xl"
+            style={{ background: 'radial-gradient(circle, #00d4ff 0%, transparent 70%)' }}
+            animate={{
+              y: [0, -30, 0],
+              x: [0, 20, 0],
+            }}
+            transition={{
+              duration: 8,
+              repeat: Infinity,
+              ease: "easeInOut"
+            }}
+          />
+          <motion.div
+            className="absolute bottom-0 left-0 w-96 h-96 rounded-full opacity-20 blur-3xl"
+            style={{ background: 'radial-gradient(circle, #ff6b6b 0%, transparent 70%)' }}
+            animate={{
+              y: [0, 30, 0],
+              x: [0, -20, 0],
+            }}
+            transition={{
+              duration: 10,
+              repeat: Infinity,
+              ease: "easeInOut"
+            }}
+          />
 
           <div className="relative z-10">
             <motion.h3
               className="text-4xl md:text-6xl font-bold mb-6 text-center leading-tight bg-gradient-to-r from-purple-400 via-blue-400 to-purple-400 bg-clip-text text-transparent"
-              variants={variants.fadeInUp}
+              variants={fadeInUp}
               style={{
                 textShadow: '0 0 40px rgba(168, 85, 247, 0.3)',
               }}
@@ -159,20 +152,20 @@ export function HowItWorks() {
             </motion.h3>
             <motion.p
               className="text-xl md:text-2xl text-gray-300 leading-relaxed mb-16 text-center max-w-4xl mx-auto"
-              variants={variants.fadeInUp}
+              variants={fadeInUp}
             >
               Tracy is designed for <span className="text-white font-semibold">lean developer teams</span> shipping with AI. Get <span className="text-white font-semibold">complete visibility</span> without enterprise complexity.
             </motion.p>
             <motion.div
               className="grid md:grid-cols-3 gap-8"
-              variants={variants.staggerContainer}
+              variants={staggerContainer}
             >
               <motion.div
-                variants={variants.staggerItem}
+                variants={staggerItem}
                 whileHover={{ y: -8, scale: 1.02 }}
                 className="relative group"
               >
-                <div className={`relative bg-gradient-to-br from-gray-800/50 to-gray-900/50 ${isSafari ? 'bg-gray-800/80' : 'backdrop-blur-sm'} rounded-2xl p-8 border border-[#6C7AE5]/20 hover:border-[#6C7AE5]/50 transition-all duration-300 h-full`}>
+                <div className="relative bg-gradient-to-br from-gray-800/50 to-gray-900/50 backdrop-blur-sm rounded-2xl p-8 border border-[#6C7AE5]/20 hover:border-[#6C7AE5]/50 transition-all duration-300 h-full">
                   <div className="absolute inset-0 bg-gradient-to-br from-[#6C7AE5]/5 to-transparent rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                   <div className="relative z-10">
                     <div className="w-16 h-16 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300" style={{ background: '#6C7AE5' }}>
@@ -185,11 +178,11 @@ export function HowItWorks() {
               </motion.div>
 
               <motion.div
-                variants={variants.staggerItem}
+                variants={staggerItem}
                 whileHover={{ y: -8, scale: 1.02 }}
                 className="relative group"
               >
-                <div className={`relative bg-gradient-to-br from-gray-800/50 to-gray-900/50 ${isSafari ? 'bg-gray-800/80' : 'backdrop-blur-sm'} rounded-2xl p-8 border border-[#6C7AE5]/20 hover:border-[#6C7AE5]/50 transition-all duration-300 h-full`}>
+                <div className="relative bg-gradient-to-br from-gray-800/50 to-gray-900/50 backdrop-blur-sm rounded-2xl p-8 border border-[#6C7AE5]/20 hover:border-[#6C7AE5]/50 transition-all duration-300 h-full">
                   <div className="absolute inset-0 bg-gradient-to-br from-[#6C7AE5]/5 to-transparent rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                   <div className="relative z-10">
                     <div className="w-16 h-16 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300" style={{ background: '#6C7AE5' }}>
@@ -202,11 +195,11 @@ export function HowItWorks() {
               </motion.div>
 
               <motion.div
-                variants={variants.staggerItem}
+                variants={staggerItem}
                 whileHover={{ y: -8, scale: 1.02 }}
                 className="relative group"
               >
-                <div className={`relative bg-gradient-to-br from-gray-800/50 to-gray-900/50 ${isSafari ? 'bg-gray-800/80' : 'backdrop-blur-sm'} rounded-2xl p-8 border border-[#6C7AE5]/20 hover:border-[#6C7AE5]/50 transition-all duration-300 h-full`}>
+                <div className="relative bg-gradient-to-br from-gray-800/50 to-gray-900/50 backdrop-blur-sm rounded-2xl p-8 border border-[#6C7AE5]/20 hover:border-[#6C7AE5]/50 transition-all duration-300 h-full">
                   <div className="absolute inset-0 bg-gradient-to-br from-[#6C7AE5]/5 to-transparent rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                   <div className="relative z-10">
                     <div className="w-16 h-16 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300" style={{ background: '#6C7AE5' }}>

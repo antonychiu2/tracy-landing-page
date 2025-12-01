@@ -1,12 +1,9 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronDown } from 'lucide-react';
-import { getAnimationVariants } from '../utils/animations';
-import { useIsSafari } from '../hooks/useBrowserDetection';
+import { fadeInUp, staggerContainer, staggerItem } from '../utils/animations';
 
 export function FAQ() {
-  const isSafari = useIsSafari();
-  const variants = getAnimationVariants(isSafari);
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   const faqs = [
@@ -38,8 +35,8 @@ export function FAQ() {
           className="text-center mb-12"
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, amount: isSafari ? 0.4 : 0.3 }}
-          variants={variants.fadeInUp}
+          viewport={{ once: true, amount: 0.3 }}
+          variants={fadeInUp}
         >
           <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
             Most common questions
@@ -50,14 +47,14 @@ export function FAQ() {
           className="space-y-4"
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, amount: isSafari ? 0.4 : 0.2 }}
-          variants={variants.staggerContainer}
+          viewport={{ once: true, amount: 0.2 }}
+          variants={staggerContainer}
         >
           {faqs.map((faq, index) => (
             <motion.div
               key={index}
               className="bg-gray-50 rounded-lg border border-gray-200 overflow-hidden"
-              variants={variants.staggerItem}
+              variants={staggerItem}
             >
               <button
                 onClick={() => toggleFAQ(index)}
@@ -80,7 +77,7 @@ export function FAQ() {
                     initial={{ height: 0, opacity: 0 }}
                     animate={{ height: "auto", opacity: 1 }}
                     exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: isSafari ? 0.2 : 0.3 }}
+                    transition={{ duration: 0.3 }}
                   >
                     <p className="text-gray-600 leading-relaxed">{faq.answer}</p>
                   </motion.div>

@@ -1,5 +1,4 @@
 import { Variants } from 'framer-motion';
-import * as safariVariants from './animationsSafari';
 
 export const fadeInUp: Variants = {
   hidden: { opacity: 0, y: 30 },
@@ -64,13 +63,3 @@ export const staggerItem: Variants = {
     transition: { duration: 0.5 }
   }
 };
-
-export const getAnimationVariants = (isSafari: boolean) => ({
-  fadeInUp: isSafari ? safariVariants.fadeInUpSafari : fadeInUp,
-  fadeIn: isSafari ? safariVariants.fadeInSafari : fadeIn,
-  scaleIn: isSafari ? safariVariants.scaleInSafari : scaleIn,
-  slideInLeft: isSafari ? safariVariants.slideInLeftSafari : slideInLeft,
-  slideInRight: isSafari ? safariVariants.slideInRightSafari : slideInRight,
-  staggerContainer: isSafari ? safariVariants.staggerContainerSafari : staggerContainer,
-  staggerItem: isSafari ? safariVariants.staggerItemSafari : staggerItem,
-});

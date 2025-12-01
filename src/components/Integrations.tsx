@@ -1,11 +1,8 @@
 import { motion } from 'framer-motion';
 import { Code2, GitBranch, Terminal, Shield } from 'lucide-react';
-import { getAnimationVariants } from '../utils/animations';
-import { useIsSafari } from '../hooks/useBrowserDetection';
+import { fadeInUp, scaleIn, staggerContainer, staggerItem } from '../utils/animations';
 
 export function Integrations() {
-  const isSafari = useIsSafari();
-  const variants = getAnimationVariants(isSafari);
   const integrations = {
     aiTools: {
       title: 'AI Tools',
@@ -36,18 +33,18 @@ export function Integrations() {
           className="text-center mb-16"
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, amount: isSafari ? 0.4 : 0.3 }}
-          variants={variants.staggerContainer}
+          viewport={{ once: true, amount: 0.3 }}
+          variants={staggerContainer}
         >
           <motion.h2
             className="text-4xl md:text-5xl font-bold text-gray-900 mb-4"
-            variants={variants.fadeInUp}
+            variants={fadeInUp}
           >
             Tracy integrates with the tools you're already using.
           </motion.h2>
           <motion.p
             className="text-lg text-gray-600"
-            variants={variants.fadeInUp}
+            variants={fadeInUp}
           >
             No need to change your development process
           </motion.p>
@@ -57,8 +54,8 @@ export function Integrations() {
           className="grid md:grid-cols-2 lg:grid-cols-4 gap-8"
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, amount: isSafari ? 0.4 : 0.2 }}
-          variants={variants.staggerContainer}
+          viewport={{ once: true, amount: 0.2 }}
+          variants={staggerContainer}
         >
           {Object.values(integrations).map((category, idx) => {
             const Icon = category.icon;
@@ -66,7 +63,7 @@ export function Integrations() {
               <motion.div
                 key={idx}
                 className="bg-white rounded-lg border border-gray-200 p-6 transition-shadow"
-                variants={variants.scaleIn}
+                variants={scaleIn}
                 whileHover={{ y: -5, shadow: "0 10px 30px rgba(0,0,0,0.1)" }}
               >
                 <div className="flex items-center gap-3 mb-4">

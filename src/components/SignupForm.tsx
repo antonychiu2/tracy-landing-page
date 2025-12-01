@@ -2,9 +2,8 @@ import { useState, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { supabase, BetaSignup } from '../lib/supabase';
 import { Check, AlertCircle } from 'lucide-react';
-import { getAnimationVariants } from '../utils/animations';
+import { fadeInUp, scaleIn, staggerContainer } from '../utils/animations';
 import { getReferralCode, clearReferralCode } from '../utils/referralTracking';
-import { useIsSafari } from '../hooks/useBrowserDetection';
 
 interface SignupFormProps {
   forwardRef?: React.RefObject<HTMLDivElement>;
@@ -13,8 +12,6 @@ interface SignupFormProps {
 type FormState = 'idle' | 'loading' | 'success' | 'error';
 
 export function SignupForm({ forwardRef }: SignupFormProps) {
-  const isSafari = useIsSafari();
-  const variants = getAnimationVariants(isSafari);
   const [email, setEmail] = useState('');
   const [firstName, setFirstName] = useState('');
   const [companyName, setCompanyName] = useState('');
@@ -141,18 +138,18 @@ export function SignupForm({ forwardRef }: SignupFormProps) {
           className="text-center mb-12"
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, amount: isSafari ? 0.4 : 0.3 }}
-          variants={variants.staggerContainer}
+          viewport={{ once: true, amount: 0.3 }}
+          variants={staggerContainer}
         >
           <motion.h2
             className="text-4xl md:text-5xl font-bold text-gray-900 mb-4"
-            variants={variants.fadeInUp}
+            variants={fadeInUp}
           >
             Get early access
           </motion.h2>
           <motion.p
             className="text-lg text-gray-600"
-            variants={variants.fadeInUp}
+            variants={fadeInUp}
           >
             Limited spots available
           </motion.p>
@@ -163,7 +160,7 @@ export function SignupForm({ forwardRef }: SignupFormProps) {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.3 }}
-          variants={variants.scaleIn}
+          variants={scaleIn}
         >
           <form ref={formRef} onSubmit={handleSubmit} className="space-y-6">
             <div>
