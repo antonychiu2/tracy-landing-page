@@ -167,19 +167,25 @@ export function ProblemSections() {
                   <div className="flex-shrink-0 w-6 h-6 rounded-full bg-blue-100 flex items-center justify-center mt-1">
                     <CheckCircle2 className="text-blue-600" size={16} />
                   </div>
-                  <span className="text-lg">View original prompts that created code</span>
+                  <span className="text-lg">View the original prompts behind each line</span>
                 </motion.li>
                 <motion.li className="flex gap-4" variants={staggerItem}>
                   <div className="flex-shrink-0 w-6 h-6 rounded-full bg-blue-100 flex items-center justify-center mt-1">
                     <CheckCircle2 className="text-blue-600" size={16} />
                   </div>
-                  <span className="text-lg">Get instant explanations from the AI</span>
+                  <span className="text-lg">Get instant explanations of the AI's rationale</span>
                 </motion.li>
                 <motion.li className="flex gap-4" variants={staggerItem}>
                   <div className="flex-shrink-0 w-6 h-6 rounded-full bg-blue-100 flex items-center justify-center mt-1">
                     <CheckCircle2 className="text-blue-600" size={16} />
                   </div>
-                  <span className="text-lg">Understand AI reasoning and decisions</span>
+                  <span className="text-lg">Understand decisions, alternatives, and context</span>
+                </motion.li>
+                <motion.li className="flex gap-4" variants={staggerItem}>
+                  <div className="flex-shrink-0 w-6 h-6 rounded-full bg-blue-100 flex items-center justify-center mt-1">
+                    <CheckCircle2 className="text-blue-600" size={16} />
+                  </div>
+                  <span className="text-lg">Turn every line into a transparent conversation</span>
                 </motion.li>
               </motion.ul>
             </motion.div>
