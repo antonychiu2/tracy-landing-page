@@ -17,7 +17,7 @@ export function Footer() {
     {
       icon: Github,
       label: 'GitHub',
-      href: '#'
+      href: 'https://github.com/mobb-dev'
     },
     {
       icon: Mail,
