@@ -46,7 +46,11 @@ export function Footer() {
                 variants={staggerItem}
                 whileHover={{ y: -5 }}
               >
-                <Icon className="w-16 h-16 mb-6 text-white group-hover:scale-110 transition-transform" />
+                {idx === 0 ? (
+                  <img src="/mobb_logo_white copy.svg" alt="Mobb" className="w-16 h-16 mb-6 group-hover:scale-110 transition-transform" />
+                ) : (
+                  <Icon className="w-16 h-16 mb-6 text-white group-hover:scale-110 transition-transform" />
+                )}
                 <span className="text-base font-medium">{card.label}</span>
               </motion.a>
             );
