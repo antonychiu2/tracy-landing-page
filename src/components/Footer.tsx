@@ -7,7 +7,7 @@ export function Footer() {
     {
       icon: MessageSquare,
       label: 'Get Our Newsletter',
-      href: 'https://content.mobb.ai/contact?_gl=1*1ffwtq9*_gcl_au*NDk3MDQwNjA4LjE3NjMzODk5Mzc'
+      href: 'https://content.mobb.ai/contact?_gl=1*1nyc1go*_gcl_au*NDk3MDQwNjA4LjE3NjMzODk5Mzc.'
     },
     {
       icon: Linkedin,
