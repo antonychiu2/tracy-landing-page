@@ -160,7 +160,7 @@ export function HowItWorks() {
                 ease: "linear"
               }}
             >
-              BUILT FOR FAST-MOVING TEAMS
+              Level Up Your AI Coding Skills with Tracy — Your AI Coding Companion
             </motion.h3>
             <motion.p
               className="text-xl md:text-2xl text-gray-300 leading-relaxed mb-16 text-center max-w-4xl mx-auto"
