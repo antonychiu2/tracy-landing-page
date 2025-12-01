@@ -219,7 +219,7 @@ export function ProblemSections() {
                 className="text-xl text-gray-600 mb-8 leading-relaxed"
                 variants={staggerItem}
               >
-                Stop wondering which parts of your code are AI-generated. Tracy shows exactly what code came from AI and which prompts created it. Review with confidence, not confusion.
+                Stop guessing which parts of the PR were written by AI and where developers actually invested attention. Tracy makes the invisible visible.
               </motion.p>
               <motion.ul className="space-y-4 text-gray-700" variants={staggerContainer}>
                 <motion.li className="flex gap-4" variants={staggerItem}>
