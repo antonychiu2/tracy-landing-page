@@ -106,7 +106,7 @@ export function Hero() {
           className="text-lg md:text-xl text-gray-400 mb-12 leading-relaxed max-w-2xl mx-auto"
           variants={fadeInUp}
         >
-          Track every AI-generated line, understand prompts, and optimize your team's AI coding workflow
+          Get smart, actionable insights that make your AI-powered coding better every day.
         </motion.p>
 
         <motion.div
