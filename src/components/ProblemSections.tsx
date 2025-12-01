@@ -94,7 +94,7 @@ export function ProblemSections() {
                   <div className="flex-shrink-0 w-6 h-6 rounded-full bg-blue-100 flex items-center justify-center mt-1">
                     <CheckCircle2 className="text-blue-600" size={16} />
                   </div>
-                  <span className="text-lg">Track which prompts generate the best code</span>
+                  <span className="text-lg">See which prompts consistently generate high-quality code</span>
                 </motion.li>
                 <motion.li className="flex gap-4" variants={staggerItem}>
                   <div className="flex-shrink-0 w-6 h-6 rounded-full bg-blue-100 flex items-center justify-center mt-1">
