@@ -43,45 +43,11 @@ export function Features() {
             WHAT YOU GET
           </motion.h2>
           <motion.p
-            className="text-lg text-gray-600"
+            className="text-lg text-gray-600 max-w-4xl mx-auto"
             variants={fadeInUp}
           >
-            A clear, trustworthy view of how AI shapes your code — so you can code faster, review smarter, and improve continuously.
+            Tracy gives you full visibility into your AI-powered workflow: where AI helped, how it contributed, and why code was generated the way it was. See model attribution, prompt origins, and developer involvement at a glance — all directly inside the tools you already use.
           </motion.p>
-        </motion.div>
-
-        <motion.div
-          className="grid md:grid-cols-2 gap-8"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.2 }}
-          variants={staggerContainer}
-        >
-          {features.map((feature, idx) => {
-            const Icon = feature.icon;
-            return (
-              <motion.div
-                key={idx}
-                className="bg-white rounded-lg border border-gray-200 p-8 transition-all duration-200"
-                variants={scaleIn}
-                whileHover={{ y: -5, shadow: "0 10px 30px rgba(0,0,0,0.1)" }}
-              >
-                <div className="flex items-start gap-4">
-                  <div className="p-3 bg-blue-50 rounded-lg flex-shrink-0">
-                    <Icon className="text-blue-600" size={24} />
-                  </div>
-                  <div>
-                    <h3 className="text-xl font-bold text-gray-900 mb-2">
-                      {feature.title}
-                    </h3>
-                    <p className="text-gray-600 leading-relaxed">
-                      {feature.description}
-                    </p>
-                  </div>
-                </div>
-              </motion.div>
-            );
-          })}
         </motion.div>
       </div>
     </section>
