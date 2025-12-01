@@ -6,6 +6,7 @@ import { Features } from './components/Features';
 import { HowItWorks } from './components/HowItWorks';
 import { Integrations } from './components/Integrations';
 import { FAQ } from './components/FAQ';
+import { SignupForm } from './components/SignupForm';
 import { Footer } from './components/Footer';
 import { detectAndStoreReferralCode } from './utils/referralTracking';
 
@@ -23,6 +24,7 @@ function App() {
       <HowItWorks />
       <Integrations />
       <FAQ />
+      <SignupForm />
       <Footer />
     </div>
   );
