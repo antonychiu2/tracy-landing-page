@@ -29,7 +29,7 @@ export function Header() {
 
         <nav className="hidden md:flex items-center gap-8">
           <a
-            href="#features"
+            href="#learn-section"
             className="text-gray-300 hover:text-white transition-colors"
           >
             Features
@@ -57,7 +57,7 @@ export function Header() {
       {isMobileMenuOpen && (
         <nav className="md:hidden bg-white border-t border-gray-200 px-4 py-4 space-y-3">
           <a
-            href="#features"
+            href="#learn-section"
             className="block text-gray-600 hover:text-gray-900 transition-colors py-2"
             onClick={() => setIsMobileMenuOpen(false)}
           >

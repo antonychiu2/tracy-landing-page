@@ -79,6 +79,7 @@ export function ProblemSections() {
               <motion.h2
                 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6 leading-tight"
                 variants={staggerItem}
+                id="learn-section"
               >
                 Learn from real interactions. Improve every prompt
               </motion.h2>
