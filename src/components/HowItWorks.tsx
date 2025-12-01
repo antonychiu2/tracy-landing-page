@@ -142,22 +142,10 @@ export function HowItWorks() {
 
           <div className="relative z-10">
             <motion.h3
-              className="text-4xl md:text-6xl font-bold mb-6 text-center leading-tight"
-              style={{
-                background: 'linear-gradient(135deg, #6C7AE5 0%, #8B96E8 50%, #6C7AE5 100%)',
-                backgroundSize: '200% 200%',
-                WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent',
-                backgroundClip: 'text'
-              }}
+              className="text-4xl md:text-6xl font-bold mb-6 text-center leading-tight bg-gradient-to-r from-purple-400 via-blue-400 to-purple-400 bg-clip-text text-transparent"
               variants={fadeInUp}
-              animate={{
-                backgroundPosition: ['0% 50%', '100% 50%', '0% 50%']
-              }}
-              transition={{
-                duration: 5,
-                repeat: Infinity,
-                ease: "linear"
+              style={{
+                textShadow: '0 0 40px rgba(168, 85, 247, 0.3)',
               }}
             >
               Built for Fast Moving Teams
