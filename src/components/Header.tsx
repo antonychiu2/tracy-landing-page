@@ -14,6 +14,14 @@ export function Header() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  const handleSignUpClick = () => {
+    setIsMobileMenuOpen(false);
+    const signupForm = document.getElementById('signup-form');
+    if (signupForm) {
+      signupForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  };
+
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
@@ -40,6 +48,12 @@ export function Header() {
           >
             How it works
           </a>
+          <button
+            onClick={handleSignUpClick}
+            className="px-6 py-2 bg-white hover:bg-gray-100 text-gray-900 font-semibold rounded-lg transition-colors"
+          >
+            Sign up
+          </button>
         </nav>
 
         <button
@@ -70,6 +84,12 @@ export function Header() {
           >
             How it works
           </a>
+          <button
+            onClick={handleSignUpClick}
+            className="w-full px-6 py-3 bg-gray-900 hover:bg-gray-800 text-white font-semibold rounded-lg transition-colors"
+          >
+            Sign up
+          </button>
         </nav>
       )}
     </header>
