@@ -46,7 +46,7 @@ export function Features() {
             className="text-lg text-gray-600"
             variants={fadeInUp}
           >
-            Everything you need to understand and optimize your AI coding workflow
+            A clear, trustworthy view of how AI shapes your code — so you can code faster, review smarter, and improve continuously.
           </motion.p>
         </motion.div>
 
