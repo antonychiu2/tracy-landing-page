@@ -12,7 +12,7 @@ export function Footer() {
     {
       icon: Linkedin,
       label: 'LinkedIn',
-      href: '#'
+      href: 'https://www.linkedin.com/company/mobbai/'
     },
     {
       icon: Github,
