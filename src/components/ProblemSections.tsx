@@ -226,19 +226,25 @@ export function ProblemSections() {
                   <div className="flex-shrink-0 w-6 h-6 rounded-full bg-blue-100 flex items-center justify-center mt-1">
                     <CheckCircle2 className="text-blue-600" size={16} />
                   </div>
-                  <span className="text-lg">See AI percentage in each PR at a glance</span>
+                  <span className="text-lg">See the AI percentage in every PR at a glance</span>
                 </motion.li>
                 <motion.li className="flex gap-4" variants={staggerItem}>
                   <div className="flex-shrink-0 w-6 h-6 rounded-full bg-blue-100 flex items-center justify-center mt-1">
                     <CheckCircle2 className="text-blue-600" size={16} />
                   </div>
-                  <span className="text-lg">Line-by-line attribution with model info</span>
+                  <span className="text-lg">Line-by-line attribution with model and source info</span>
                 </motion.li>
                 <motion.li className="flex gap-4" variants={staggerItem}>
                   <div className="flex-shrink-0 w-6 h-6 rounded-full bg-blue-100 flex items-center justify-center mt-1">
                     <CheckCircle2 className="text-blue-600" size={16} />
                   </div>
-                  <span className="text-lg">Click any line for instant AI explanation</span>
+                  <span className="text-lg">Understand where developers intervened manually</span>
+                </motion.li>
+                <motion.li className="flex gap-4" variants={staggerItem}>
+                  <div className="flex-shrink-0 w-6 h-6 rounded-full bg-blue-100 flex items-center justify-center mt-1">
+                    <CheckCircle2 className="text-blue-600" size={16} />
+                  </div>
+                  <span className="text-lg">Click any line for an instant AI explanation</span>
                 </motion.li>
               </motion.ul>
             </motion.div>
