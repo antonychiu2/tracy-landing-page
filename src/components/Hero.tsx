@@ -1,53 +1,12 @@
-import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { supabase } from '../lib/supabase';
-import { Check, AlertCircle, Sparkles } from 'lucide-react';
+import { Sparkles } from 'lucide-react';
 import { fadeInUp, scaleIn, staggerContainer, staggerItem } from '../utils/animations';
 
-type FormState = 'idle' | 'loading' | 'success' | 'error';
-
 export function Hero() {
-  const [email, setEmail] = useState('');
-  const [formState, setFormState] = useState<FormState>('idle');
-  const [errorMessage, setErrorMessage] = useState('');
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setErrorMessage('');
-
-    if (!email.trim() || !email.includes('@')) {
-      setErrorMessage('Please enter a valid email address');
-      return;
-    }
-
-    setFormState('loading');
-
-    try {
-      const { error } = await supabase
-        .from('beta_signups')
-        .insert([{ email: email.toLowerCase().trim() }])
-        .select();
-
-      if (error) {
-        console.error('Supabase error:', error);
-        if (error.message.includes('duplicate') || error.message.includes('unique')) {
-          setErrorMessage('This email is already registered');
-        } else if (error.message.includes('JWT')) {
-          setErrorMessage('Connection error. Please refresh the page and try again.');
-        } else {
-          setErrorMessage(`Error: ${error.message}`);
-        }
-        setFormState('error');
-        return;
-      }
-
-      setFormState('success');
-      setEmail('');
-      setTimeout(() => setFormState('idle'), 5000);
-    } catch (err) {
-      console.error('Unexpected error:', err);
-      setErrorMessage(`Unexpected error: ${err instanceof Error ? err.message : 'Please try again'}`);
-      setFormState('error');
+  const handleSignUpClick = () => {
+    const signupForm = document.getElementById('signup-form');
+    if (signupForm) {
+      signupForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
   };
 
@@ -113,44 +72,15 @@ export function Hero() {
           className="max-w-md mx-auto"
           variants={staggerItem}
         >
-          {formState === 'success' ? (
-            <div className="flex items-center gap-3 p-4 bg-green-500/10 border border-green-500/20 rounded-lg mb-4">
-              <Check className="text-green-400 flex-shrink-0" size={20} />
-              <p className="text-green-400 text-sm">Thanks! Check your email for next steps.</p>
-            </div>
-          ) : (
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <div className="flex flex-col sm:flex-row gap-3">
-                <input
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="Enter your email"
-                  disabled={formState === 'loading'}
-                  className="flex-1 px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors disabled:opacity-50"
-                  required
-                />
-                <button
-                  type="submit"
-                  disabled={formState === 'loading'}
-                  className="px-6 py-3 bg-white hover:bg-gray-100 text-gray-900 font-semibold rounded-lg transition-colors disabled:opacity-50 whitespace-nowrap"
-                >
-                  {formState === 'loading' ? 'Signing up...' : 'Sign up'}
-                </button>
-              </div>
-
-              {errorMessage && (
-                <div className="flex items-center gap-2 p-3 bg-red-500/10 border border-red-500/20 rounded-lg">
-                  <AlertCircle className="text-red-400 flex-shrink-0" size={16} />
-                  <p className="text-red-400 text-sm">{errorMessage}</p>
-                </div>
-              )}
-
-              <p className="text-sm text-gray-500">
-                Sign up now - Early access, for the first 100 spots
-              </p>
-            </form>
-          )}
+          <button
+            onClick={handleSignUpClick}
+            className="px-8 py-4 bg-white hover:bg-gray-100 text-gray-900 font-semibold rounded-lg transition-colors text-lg"
+          >
+            Sign up
+          </button>
+          <p className="text-sm text-gray-500 mt-4">
+            Sign up now - Early access, for the first 100 spots
+          </p>
         </motion.div>
       </motion.div>
     </section>
