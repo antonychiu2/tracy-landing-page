@@ -1,9 +1,12 @@
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { CheckCircle2 } from 'lucide-react';
 import { useRef, useState, useEffect } from 'react';
-import { staggerContainer, staggerItem } from '../utils/animations';
+import { getAnimationVariants } from '../utils/animations';
+import { useIsSafari } from '../hooks/useBrowserDetection';
 
 export function ProblemSections() {
+  const isSafari = useIsSafari();
+  const variants = getAnimationVariants(isSafari);
   const containerRef = useRef<HTMLDivElement>(null);
   const [activeSection, setActiveSection] = useState(0);
 
@@ -26,17 +29,17 @@ export function ProblemSections() {
     offset: ["start end", "end start"]
   });
 
-  const scale1 = useTransform(scrollYProgress1, [0, 0.5, 1], [0.8, 1, 0.95]);
-  const opacity1 = useTransform(scrollYProgress1, [0, 0.3, 0.7, 1], [0, 1, 1, 0.3]);
-  const y1 = useTransform(scrollYProgress1, [0, 0.5, 1], [100, 0, -50]);
+  const scale1 = useTransform(scrollYProgress1, [0, 0.5, 1], isSafari ? [0.95, 1, 1] : [0.8, 1, 0.95]);
+  const opacity1 = useTransform(scrollYProgress1, [0, 0.3, 0.7, 1], isSafari ? [0, 1, 1, 1] : [0, 1, 1, 0.3]);
+  const y1 = useTransform(scrollYProgress1, [0, 0.5, 1], isSafari ? [30, 0, 0] : [100, 0, -50]);
 
-  const scale2 = useTransform(scrollYProgress2, [0, 0.5, 1], [0.8, 1, 0.95]);
-  const opacity2 = useTransform(scrollYProgress2, [0, 0.3, 0.7, 1], [0, 1, 1, 0.3]);
-  const y2 = useTransform(scrollYProgress2, [0, 0.5, 1], [100, 0, -50]);
+  const scale2 = useTransform(scrollYProgress2, [0, 0.5, 1], isSafari ? [0.95, 1, 1] : [0.8, 1, 0.95]);
+  const opacity2 = useTransform(scrollYProgress2, [0, 0.3, 0.7, 1], isSafari ? [0, 1, 1, 1] : [0, 1, 1, 0.3]);
+  const y2 = useTransform(scrollYProgress2, [0, 0.5, 1], isSafari ? [30, 0, 0] : [100, 0, -50]);
 
-  const scale3 = useTransform(scrollYProgress3, [0, 0.5, 1], [0.8, 1, 0.95]);
-  const opacity3 = useTransform(scrollYProgress3, [0, 0.3, 0.7, 1], [0, 1, 1, 0.3]);
-  const y3 = useTransform(scrollYProgress3, [0, 0.5, 1], [100, 0, -50]);
+  const scale3 = useTransform(scrollYProgress3, [0, 0.5, 1], isSafari ? [0.95, 1, 1] : [0.8, 1, 0.95]);
+  const opacity3 = useTransform(scrollYProgress3, [0, 0.3, 0.7, 1], isSafari ? [0, 1, 1, 1] : [0, 1, 1, 0.3]);
+  const y3 = useTransform(scrollYProgress3, [0, 0.5, 1], isSafari ? [30, 0, 0] : [100, 0, -50]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -66,26 +69,26 @@ export function ProblemSections() {
             <motion.div
               initial="hidden"
               whileInView="visible"
-              viewport={{ once: true, amount: 0.3 }}
-              variants={staggerContainer}
+              viewport={{ once: true, amount: isSafari ? 0.4 : 0.3 }}
+              variants={variants.staggerContainer}
               className="lg:pr-12"
             >
               <motion.div
                 className="inline-block px-4 py-2 bg-blue-100 rounded-full text-sm font-bold text-blue-600 mb-6 tracking-wide"
-                variants={staggerItem}
+                variants={variants.staggerItem}
               >
                 MASTER YOUR AI CODING
               </motion.div>
               <motion.h2
                 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6 leading-tight"
-                variants={staggerItem}
+                variants={variants.staggerItem}
                 id="learn-section"
               >
                 Learn from real interactions. Improve every prompt
               </motion.h2>
               <motion.p
                 className="text-xl text-gray-600 mb-8 leading-relaxed"
-                variants={staggerItem}
+                variants={variants.staggerItem}
               >
                 Tracy analyzes how you and your team use AI — identifying which prompts produce the best results and where your workflow can be streamlined.
                 Get smarter with every interaction.
@@ -121,7 +124,7 @@ export function ProblemSections() {
               className="relative"
               style={{ scale: scale1, opacity: opacity1, y: y1 }}
             >
-              <div className="absolute -inset-4 bg-gradient-to-r from-blue-500 to-purple-500 rounded-3xl opacity-20 blur-2xl"></div>
+              <div className={`absolute -inset-4 bg-gradient-to-r from-blue-500 to-purple-500 rounded-3xl opacity-20 ${isSafari ? 'blur-xl' : 'blur-2xl'}`}></div>
               <img src="/image copy copy copy copy.png" alt="Top Performing Prompts" className="relative w-full rounded-2xl shadow-2xl" />
             </motion.div>
           </div>
@@ -135,31 +138,31 @@ export function ProblemSections() {
               className="relative order-2 lg:order-1"
               style={{ scale: scale2, opacity: opacity2, y: y2 }}
             >
-              <div className="absolute -inset-4 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-3xl opacity-20 blur-2xl"></div>
+              <div className={`absolute -inset-4 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-3xl opacity-20 ${isSafari ? 'blur-xl' : 'blur-2xl'}`}></div>
               <img src="/image copy copy copy copy copy.png" alt="Understand why code exists" className="relative w-full rounded-2xl shadow-2xl" />
             </motion.div>
             <motion.div
               className="order-1 lg:order-2 lg:pl-12"
               initial="hidden"
               whileInView="visible"
-              viewport={{ once: true, amount: 0.3 }}
-              variants={staggerContainer}
+              viewport={{ once: true, amount: isSafari ? 0.4 : 0.3 }}
+              variants={variants.staggerContainer}
             >
               <motion.div
                 className="inline-block px-4 py-2 bg-blue-100 rounded-full text-sm font-bold text-blue-600 mb-6 tracking-wide"
-                variants={staggerItem}
+                variants={variants.staggerItem}
               >
                 UNDERSTAND WHY CODE EXISTS
               </motion.div>
               <motion.h2
                 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6 leading-tight"
-                variants={staggerItem}
+                variants={variants.staggerItem}
               >
                 Git Blame for the AI Era
               </motion.h2>
               <motion.p
                 className="text-xl text-gray-600 mb-8 leading-relaxed"
-                variants={staggerItem}
+                variants={variants.staggerItem}
               >
                 Every AI-generated line has a story. Tracy shows you the exact prompt, reasoning, and chain of thought that produced any piece of code, all in one click.
               </motion.p>
@@ -200,25 +203,25 @@ export function ProblemSections() {
             <motion.div
               initial="hidden"
               whileInView="visible"
-              viewport={{ once: true, amount: 0.3 }}
-              variants={staggerContainer}
+              viewport={{ once: true, amount: isSafari ? 0.4 : 0.3 }}
+              variants={variants.staggerContainer}
               className="lg:pr-12"
             >
               <motion.div
                 className="inline-block px-4 py-2 bg-blue-100 rounded-full text-sm font-bold text-blue-600 mb-6 tracking-wide"
-                variants={staggerItem}
+                variants={variants.staggerItem}
               >
                 SPEED UP CODE REVIEW
               </motion.div>
               <motion.h2
                 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6 leading-tight"
-                variants={staggerItem}
+                variants={variants.staggerItem}
               >
                 Skip the AI Slop — Review with Confidence
               </motion.h2>
               <motion.p
                 className="text-xl text-gray-600 mb-8 leading-relaxed"
-                variants={staggerItem}
+                variants={variants.staggerItem}
               >
                 Stop guessing which parts of the PR were written by AI and where developers actually invested attention. Tracy makes the invisible visible.
               </motion.p>
