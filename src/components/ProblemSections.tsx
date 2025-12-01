@@ -80,7 +80,7 @@ export function ProblemSections() {
                 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6 leading-tight"
                 variants={staggerItem}
               >
-                Learn from your team's best practices
+                Learn from real interactions. Improve every prompt
               </motion.h2>
               <motion.p
                 className="text-xl text-gray-600 mb-8 leading-relaxed"
