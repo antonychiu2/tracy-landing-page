@@ -160,7 +160,7 @@ export function ProblemSections() {
                 className="text-xl text-gray-600 mb-8 leading-relaxed"
                 variants={staggerItem}
               >
-                Click any AI-generated line to see the original prompt and get an instant explanation. Tracy captures the full context of how code came to be.
+                Every AI-generated line has a story. Tracy shows you the exact prompt, reasoning, and chain of thought that produced any piece of code, all in one click.
               </motion.p>
               <motion.ul className="space-y-4 text-gray-700" variants={staggerContainer}>
                 <motion.li className="flex gap-4" variants={staggerItem}>
