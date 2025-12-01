@@ -86,7 +86,8 @@ export function ProblemSections() {
                 className="text-xl text-gray-600 mb-8 leading-relaxed"
                 variants={staggerItem}
               >
-                See which prompts work best across your team. Tracy tracks prompt effectiveness, helping you identify patterns that lead to high-quality code.
+                Tracy analyzes how you and your team use AI — identifying which prompts produce the best results and where your workflow can be streamlined.
+                Get smarter with every interaction.
               </motion.p>
               <motion.ul className="space-y-4 text-gray-700" variants={staggerContainer}>
                 <motion.li className="flex gap-4" variants={staggerItem}>
