@@ -348,9 +348,7 @@ export function ProblemSections() {
               style={{ scale: scale4, opacity: opacity4, y: y4 }}
             >
               <div className="absolute -inset-4 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-3xl opacity-20 blur-2xl"></div>
-              <div className="relative bg-gray-900 rounded-2xl border border-gray-800 overflow-hidden shadow-2xl p-6">
-                <img src="/image copy copy copy copy copy copy copy copy copy copy copy copy copy copy copy copy copy.png" alt="ROI Dashboard showing AI metrics and trends" className="w-full rounded-lg" />
-              </div>
+              <img src="/image copy copy copy copy copy copy copy copy copy copy copy copy copy copy copy copy copy.png" alt="ROI Dashboard showing AI metrics and trends" className="relative w-full rounded-2xl shadow-2xl" />
             </motion.div>
             <motion.div
               className="order-1 lg:order-2 lg:pl-12"
