@@ -127,7 +127,7 @@ export function ProblemSections() {
                   <div className="w-8 h-8 rounded-full bg-teal-500/20 flex items-center justify-center flex-shrink-0">
                     <CheckCircle2 className="text-teal-400" size={20} />
                   </div>
-                  <h3 className="text-2xl font-semibold text-white">Improve Your Next Session</h3>
+                  <h3 className="text-xl font-semibold text-white">Improve Your Next Session</h3>
                 </div>
 
                 <div className="space-y-5">
