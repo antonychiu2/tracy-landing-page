@@ -216,7 +216,7 @@ export function ProblemSections() {
                   <div className="flex-shrink-0 w-6 h-6 rounded-full bg-blue-100 flex items-center justify-center mt-1">
                     <CheckCircle2 className="text-blue-600" size={16} />
                   </div>
-                  <span className="text-lg">Simply, continue the conversation that led to the code generation</span>
+                  <span className="text-lg">Simply, continue the conversation that led to the code generated earlier</span>
                 </motion.li>
               </motion.ul>
             </motion.div>
