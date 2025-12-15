@@ -122,7 +122,48 @@ export function ProblemSections() {
               style={{ scale: scale1, opacity: opacity1, y: y1 }}
             >
               <div className="absolute -inset-4 bg-gradient-to-r from-blue-500 to-purple-500 rounded-3xl opacity-20 blur-2xl"></div>
-              <img src="/image copy copy copy copy copy copy copy copy copy copy copy copy.png" alt="Top Performing Prompts" className="relative w-full rounded-2xl shadow-2xl" />
+              <div className="relative w-full rounded-2xl shadow-2xl bg-gray-900 p-8 border border-gray-800">
+                <div className="flex items-center gap-3 mb-8">
+                  <div className="w-8 h-8 rounded-full bg-teal-500/20 flex items-center justify-center flex-shrink-0">
+                    <CheckCircle2 className="text-teal-400" size={20} />
+                  </div>
+                  <h3 className="text-2xl font-semibold text-white">Improve Your Next Session</h3>
+                </div>
+
+                <div className="space-y-6">
+                  <div className="flex gap-4">
+                    <div className="w-2 h-2 rounded-full bg-teal-400 mt-2 flex-shrink-0"></div>
+                    <p className="text-gray-300 leading-relaxed">
+                      <span className="text-white font-medium">Add the TypeScript Definitions MCP</span>
+                      <span className="text-gray-400"> to improve type safety validation — would have caught 8 type inconsistencies earlier</span>
+                    </p>
+                  </div>
+
+                  <div className="flex gap-4">
+                    <div className="w-2 h-2 rounded-full bg-teal-400 mt-2 flex-shrink-0"></div>
+                    <p className="text-gray-300 leading-relaxed">
+                      <span className="text-white font-medium">Create a rule to handle error boundaries</span>
+                      <span className="text-gray-400"> — this pattern appeared 3 times in rejections today</span>
+                    </p>
+                  </div>
+
+                  <div className="flex gap-4">
+                    <div className="w-2 h-2 rounded-full bg-teal-400 mt-2 flex-shrink-0"></div>
+                    <p className="text-gray-300 leading-relaxed">
+                      <span className="text-white font-medium">Bundle "security validation" and "input sanitization" instructions</span>
+                      <span className="text-gray-400"> to reduce back-and-forth on payment processing</span>
+                    </p>
+                  </div>
+
+                  <div className="flex gap-4">
+                    <div className="w-2 h-2 rounded-full bg-teal-400 mt-2 flex-shrink-0"></div>
+                    <p className="text-gray-300 leading-relaxed">
+                      <span className="text-white font-medium">Use structured prompts when refactoring</span>
+                      <span className="text-gray-400"> authentication patterns — saved 4 prompts on similar tasks</span>
+                    </p>
+                  </div>
+                </div>
+              </div>
             </motion.div>
           </div>
         </div>
