@@ -374,7 +374,7 @@ export function ProblemSections() {
                 className="text-xl text-gray-600 mb-8 leading-relaxed"
                 variants={staggerItem}
               >
-                Tracy's dashboard gives engineering and security leaders the visibility they need to drive AI coding adoption responsibly, with clear metrics and quality insights.
+                Tracy gives engineering and security leaders clear visibility into how AI is used across teams, with metrics that connect adoption to real outcomes.
               </motion.p>
               <motion.ul className="space-y-4 text-gray-700" variants={staggerContainer}>
                 <motion.li className="flex gap-4" variants={staggerItem}>
