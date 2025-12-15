@@ -7,7 +7,7 @@ export function Features() {
     {
       icon: Layers,
       title: 'Line-level attribution',
-      description: 'See which model generated each line—GPT-4, Claude, Gemini. Know exactly what\'s AI and what\'s human.',
+      description: 'See which model generated each line, GPT-4, Claude, Gemini. Know exactly what\'s AI and what\'s human.',
     },
     {
       icon: MessageSquare,
@@ -56,7 +56,7 @@ export function Features() {
             whileHover={{ scale: 1.02, transition: { duration: 0.2 } }}
           >
             <p className="text-lg md:text-xl text-slate-200 leading-relaxed">
-              Tracy gives you full visibility into your AI-powered workflow: where AI helped, how it contributed, and why code was generated the way it was. See model attribution, prompt origins, and developer involvement at a glance — all directly inside the tools you already use.
+              Tracy gives you full visibility into your AI-powered workflow: where AI helped, how it contributed, and why code was generated the way it was. See model attribution, prompt origins, and developer involvement at a glance, all directly inside the tools you already use.
             </p>
           </motion.div>
 

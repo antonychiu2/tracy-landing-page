@@ -50,7 +50,7 @@ export function HowItWorks() {
             className="text-lg text-gray-600"
             variants={fadeInUp}
           >
-            Tracy integrates just as it's part of your workflow—no changes needed
+            Tracy integrates just as it's part of your workflow, no changes needed
           </motion.p>
         </motion.div>
 

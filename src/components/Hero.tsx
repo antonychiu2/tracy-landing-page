@@ -58,7 +58,7 @@ export function Hero() {
           className="text-5xl md:text-7xl font-bold text-white mb-6 tracking-tight leading-tight"
           variants={fadeInUp}
         >
-          Level Up Your AI Coding Skills with Tracy — Your AI Coding Companion
+          Level Up Your AI Coding Skills with Tracy, Your AI Coding Companion
         </motion.h1>
 
         <motion.p

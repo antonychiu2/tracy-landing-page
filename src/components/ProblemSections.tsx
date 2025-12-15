@@ -87,7 +87,7 @@ export function ProblemSections() {
                 className="text-xl text-gray-600 mb-8 leading-relaxed"
                 variants={staggerItem}
               >
-                Tracy analyzes how you and your team use AI — identifying which prompts produce the best results and where your workflow can be streamlined.
+                Tracy analyzes how you and your team use AI, identifying which prompts produce the best results and where your workflow can be streamlined.
                 Get smarter with every interaction.
               </motion.p>
               <motion.ul className="space-y-4 text-gray-700" variants={staggerContainer}>
@@ -244,7 +244,7 @@ export function ProblemSections() {
                 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6 leading-tight"
                 variants={staggerItem}
               >
-                Skip the AI Slop — Review with Confidence
+                Skip the AI Slop, Review with Confidence
               </motion.h2>
               <motion.p
                 className="text-xl text-gray-600 mb-8 leading-relaxed"

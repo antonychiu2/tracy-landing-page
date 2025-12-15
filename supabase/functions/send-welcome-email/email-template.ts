@@ -179,7 +179,7 @@ export function generateWelcomeEmail(
 
       <div class="mobb-section">
         <p>
-          In the meantime, a little about us: <strong>Mobb</strong> helps dev teams ship secure code without slowing down. Our flagship product, <strong>Mobb Fixer</strong>, automates vulnerability remediation — and we just launched <strong>Vibe Shield</strong> to help teams secure AI-generated code.
+          In the meantime, a little about us: <strong>Mobb</strong> helps dev teams ship secure code without slowing down. Our flagship product, <strong>Mobb Fixer</strong>, automates vulnerability remediation, and we just launched <strong>Vibe Shield</strong> to help teams secure AI-generated code.
         </p>
         <p>
           If you're doing any vibe coding, Vibe Shield might be worth a look while you wait:
@@ -235,7 +235,7 @@ ${greeting}
 
 Thanks for signing up for early access to Tracy. We'll let you know the moment it's ready so you can be among the first to try it.
 
-In the meantime, a little about us: Mobb helps dev teams ship secure code without slowing down. Our flagship product, Mobb Fixer, automates vulnerability remediation — and we just launched Vibe Shield to help teams secure AI-generated code.
+In the meantime, a little about us: Mobb helps dev teams ship secure code without slowing down. Our flagship product, Mobb Fixer, automates vulnerability remediation, and we just launched Vibe Shield to help teams secure AI-generated code.
 
 If you're doing any vibe coding, Vibe Shield might be worth a look while you wait:
 https://mobb.ai/products/vibe-shield
