@@ -91,8 +91,7 @@ export function SignupForm({ forwardRef }: SignupFormProps) {
 
       const { error } = await supabase
         .from('beta_signups')
-        .insert([signupData])
-        .select();
+        .insert([signupData]);
 
       if (error) {
         console.error('Supabase error:', error);
