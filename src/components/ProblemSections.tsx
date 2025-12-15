@@ -10,6 +10,7 @@ export function ProblemSections() {
   const section1Ref = useRef<HTMLDivElement>(null);
   const section2Ref = useRef<HTMLDivElement>(null);
   const section3Ref = useRef<HTMLDivElement>(null);
+  const section4Ref = useRef<HTMLDivElement>(null);
 
   const { scrollYProgress: scrollYProgress1 } = useScroll({
     target: section1Ref,
@@ -26,6 +27,11 @@ export function ProblemSections() {
     offset: ["start end", "end start"]
   });
 
+  const { scrollYProgress: scrollYProgress4 } = useScroll({
+    target: section4Ref,
+    offset: ["start end", "end start"]
+  });
+
   const scale1 = useTransform(scrollYProgress1, [0, 0.5, 1], [0.8, 1, 0.95]);
   const opacity1 = useTransform(scrollYProgress1, [0, 0.3, 0.7, 1], [0, 1, 1, 0.3]);
   const y1 = useTransform(scrollYProgress1, [0, 0.5, 1], [100, 0, -50]);
@@ -38,9 +44,13 @@ export function ProblemSections() {
   const opacity3 = useTransform(scrollYProgress3, [0, 0.3, 0.7, 1], [0, 1, 1, 0.3]);
   const y3 = useTransform(scrollYProgress3, [0, 0.5, 1], [100, 0, -50]);
 
+  const scale4 = useTransform(scrollYProgress4, [0, 0.5, 1], [0.8, 1, 0.95]);
+  const opacity4 = useTransform(scrollYProgress4, [0, 0.3, 0.7, 1], [0, 1, 1, 0.3]);
+  const y4 = useTransform(scrollYProgress4, [0, 0.5, 1], [100, 0, -50]);
+
   useEffect(() => {
     const handleScroll = () => {
-      const sections = [section1Ref, section2Ref, section3Ref];
+      const sections = [section1Ref, section2Ref, section3Ref, section4Ref];
       const scrollPosition = window.scrollY + window.innerHeight / 2;
 
       sections.forEach((ref, index) => {
@@ -330,12 +340,110 @@ export function ProblemSections() {
         </div>
       </section>
 
+      <section ref={section4Ref} className="min-h-screen flex items-center justify-center px-4 md:px-12 lg:px-20 xl:px-[100px] py-24 bg-gradient-to-b from-blue-50 to-white">
+        <div className="max-w-7xl mx-auto w-full">
+          <div className="grid lg:grid-cols-2 gap-16 items-center">
+            <motion.div
+              className="relative order-2 lg:order-1"
+              style={{ scale: scale4, opacity: opacity4, y: y4 }}
+            >
+              <div className="absolute -inset-4 bg-gradient-to-r from-blue-500 to-purple-500 rounded-3xl opacity-20 blur-2xl"></div>
+              <div className="relative w-full rounded-2xl shadow-2xl bg-gray-900 p-8 border border-gray-800">
+                <div className="flex items-center gap-3 mb-8">
+                  <div className="w-8 h-8 rounded-full bg-blue-500/20 flex items-center justify-center flex-shrink-0">
+                    <svg className="w-5 h-5 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                    </svg>
+                  </div>
+                  <h3 className="text-xl font-semibold text-white">Team AI Analytics</h3>
+                </div>
+
+                <div className="space-y-5">
+                  <div className="flex gap-4">
+                    <div className="w-2 h-2 rounded-full bg-blue-400 mt-2 flex-shrink-0"></div>
+                    <p className="text-gray-300 leading-relaxed">
+                      <span className="text-white font-semibold">42% velocity increase</span> with AI coding tools
+                    </p>
+                  </div>
+
+                  <div className="flex gap-4">
+                    <div className="w-2 h-2 rounded-full bg-blue-400 mt-2 flex-shrink-0"></div>
+                    <p className="text-gray-300 leading-relaxed">
+                      <span className="text-white font-semibold">89% code quality</span> maintained across AI-generated code
+                    </p>
+                  </div>
+
+                  <div className="flex gap-4">
+                    <div className="w-2 h-2 rounded-full bg-blue-400 mt-2 flex-shrink-0"></div>
+                    <p className="text-gray-300 leading-relaxed">
+                      <span className="text-white font-semibold">Claude Sonnet</span> performs best for complex refactoring
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+            <motion.div
+              className="order-1 lg:order-2 lg:pl-12"
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.3 }}
+              variants={staggerContainer}
+            >
+              <motion.div
+                className="inline-block px-4 py-2 bg-blue-100 rounded-full text-sm font-bold text-blue-600 mb-6 tracking-wide"
+                variants={staggerItem}
+              >
+                PROVE THE VALUE OF AI CODING
+              </motion.div>
+              <motion.h2
+                className="text-4xl md:text-5xl font-bold text-gray-900 mb-6 leading-tight"
+                variants={staggerItem}
+              >
+                ROI FOR THE AI ERA
+              </motion.h2>
+              <motion.p
+                className="text-xl text-gray-600 mb-8 leading-relaxed"
+                variants={staggerItem}
+              >
+                Tracy's dashboard gives engineering and security leaders the visibility they need to drive AI coding adoption responsibly, with clear metrics and quality insights.
+              </motion.p>
+              <motion.ul className="space-y-4 text-gray-700" variants={staggerContainer}>
+                <motion.li className="flex gap-4" variants={staggerItem}>
+                  <div className="flex-shrink-0 w-6 h-6 rounded-full bg-blue-100 flex items-center justify-center mt-1">
+                    <CheckCircle2 className="text-blue-600" size={16} />
+                  </div>
+                  <span className="text-lg">Quantify AI's impact on velocity</span>
+                </motion.li>
+                <motion.li className="flex gap-4" variants={staggerItem}>
+                  <div className="flex-shrink-0 w-6 h-6 rounded-full bg-blue-100 flex items-center justify-center mt-1">
+                    <CheckCircle2 className="text-blue-600" size={16} />
+                  </div>
+                  <span className="text-lg">Measure quality alongside speed</span>
+                </motion.li>
+                <motion.li className="flex gap-4" variants={staggerItem}>
+                  <div className="flex-shrink-0 w-6 h-6 rounded-full bg-blue-100 flex items-center justify-center mt-1">
+                    <CheckCircle2 className="text-blue-600" size={16} />
+                  </div>
+                  <span className="text-lg">Make data-driven tool decisions</span>
+                </motion.li>
+                <motion.li className="flex gap-4" variants={staggerItem}>
+                  <div className="flex-shrink-0 w-6 h-6 rounded-full bg-blue-100 flex items-center justify-center mt-1">
+                    <CheckCircle2 className="text-blue-600" size={16} />
+                  </div>
+                  <span className="text-lg">Build confidence with stakeholders</span>
+                </motion.li>
+              </motion.ul>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
       <div className="fixed right-8 top-1/2 -translate-y-1/2 z-50 hidden lg:flex flex-col gap-3">
-        {[0, 1, 2].map((index) => (
+        {[0, 1, 2, 3].map((index) => (
           <button
             key={index}
             onClick={() => {
-              const refs = [section1Ref, section2Ref, section3Ref];
+              const refs = [section1Ref, section2Ref, section3Ref, section4Ref];
               refs[index].current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
             }}
             className={`w-3 h-3 rounded-full transition-all duration-300 ${
