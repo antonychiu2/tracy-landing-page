@@ -130,36 +130,25 @@ export function ProblemSections() {
                   <h3 className="text-2xl font-semibold text-white">Improve Your Next Session</h3>
                 </div>
 
-                <div className="space-y-6">
+                <div className="space-y-5">
                   <div className="flex gap-4">
                     <div className="w-2 h-2 rounded-full bg-teal-400 mt-2 flex-shrink-0"></div>
                     <p className="text-gray-300 leading-relaxed">
-                      <span className="text-white font-medium">Add the TypeScript Definitions MCP</span>
-                      <span className="text-gray-400"> to improve type safety validation — would have caught 8 type inconsistencies earlier</span>
+                      Add the TypeScript Definitions MCP
                     </p>
                   </div>
 
                   <div className="flex gap-4">
                     <div className="w-2 h-2 rounded-full bg-teal-400 mt-2 flex-shrink-0"></div>
                     <p className="text-gray-300 leading-relaxed">
-                      <span className="text-white font-medium">Create a rule to handle error boundaries</span>
-                      <span className="text-gray-400"> — this pattern appeared 3 times in rejections today</span>
+                      Create a rule to handle error boundaries
                     </p>
                   </div>
 
                   <div className="flex gap-4">
                     <div className="w-2 h-2 rounded-full bg-teal-400 mt-2 flex-shrink-0"></div>
                     <p className="text-gray-300 leading-relaxed">
-                      <span className="text-white font-medium">Bundle "security validation" and "input sanitization" instructions</span>
-                      <span className="text-gray-400"> to reduce back-and-forth on payment processing</span>
-                    </p>
-                  </div>
-
-                  <div className="flex gap-4">
-                    <div className="w-2 h-2 rounded-full bg-teal-400 mt-2 flex-shrink-0"></div>
-                    <p className="text-gray-300 leading-relaxed">
-                      <span className="text-white font-medium">Use structured prompts when refactoring</span>
-                      <span className="text-gray-400"> authentication patterns — saved 4 prompts on similar tasks</span>
+                      Use structured prompts when refactoring
                     </p>
                   </div>
                 </div>
