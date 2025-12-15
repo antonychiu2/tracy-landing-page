@@ -347,40 +347,8 @@ export function ProblemSections() {
               className="relative order-2 lg:order-1"
               style={{ scale: scale4, opacity: opacity4, y: y4 }}
             >
-              <div className="absolute -inset-4 bg-gradient-to-r from-blue-500 to-purple-500 rounded-3xl opacity-20 blur-2xl"></div>
-              <div className="relative w-full rounded-2xl shadow-2xl bg-gray-900 p-8 border border-gray-800">
-                <div className="flex items-center gap-3 mb-8">
-                  <div className="w-8 h-8 rounded-full bg-blue-500/20 flex items-center justify-center flex-shrink-0">
-                    <svg className="w-5 h-5 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-                    </svg>
-                  </div>
-                  <h3 className="text-xl font-semibold text-white">Team AI Analytics</h3>
-                </div>
-
-                <div className="space-y-5">
-                  <div className="flex gap-4">
-                    <div className="w-2 h-2 rounded-full bg-blue-400 mt-2 flex-shrink-0"></div>
-                    <p className="text-gray-300 leading-relaxed">
-                      <span className="text-white font-semibold">42% velocity increase</span> with AI coding tools
-                    </p>
-                  </div>
-
-                  <div className="flex gap-4">
-                    <div className="w-2 h-2 rounded-full bg-blue-400 mt-2 flex-shrink-0"></div>
-                    <p className="text-gray-300 leading-relaxed">
-                      <span className="text-white font-semibold">89% code quality</span> maintained across AI-generated code
-                    </p>
-                  </div>
-
-                  <div className="flex gap-4">
-                    <div className="w-2 h-2 rounded-full bg-blue-400 mt-2 flex-shrink-0"></div>
-                    <p className="text-gray-300 leading-relaxed">
-                      <span className="text-white font-semibold">Claude Sonnet</span> performs best for complex refactoring
-                    </p>
-                  </div>
-                </div>
-              </div>
+              <div className="absolute -inset-4 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-3xl opacity-20 blur-2xl"></div>
+              <img src="/image copy copy copy copy copy copy copy copy copy copy copy copy copy copy copy copy copy.png" alt="ROI Dashboard showing AI metrics and trends" className="relative w-full rounded-2xl shadow-2xl" />
             </motion.div>
             <motion.div
               className="order-1 lg:order-2 lg:pl-12"
