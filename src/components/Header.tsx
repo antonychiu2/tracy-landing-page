@@ -32,7 +32,7 @@ export function Header() {
     >
       <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <img src="/image copy copy copy copy copy copy copy.png" alt="Tracy" className="h-8" />
+          <img src="/image copy copy copy copy copy copy copy copy copy copy copy copy copy copy copy.png" alt="Mobb" className="h-8" />
         </div>
 
         <nav className="hidden md:flex items-center gap-8">
