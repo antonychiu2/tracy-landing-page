@@ -176,7 +176,7 @@ export function ProblemSections() {
               style={{ scale: scale2, opacity: opacity2, y: y2 }}
             >
               <div className="absolute -inset-4 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-3xl opacity-20 blur-2xl"></div>
-              <img src="/image copy copy copy copy copy copy copy copy copy copy copy copy copy copy.png" alt="AI-Generated code block showing original prompt and reasoning" className="relative w-full rounded-2xl shadow-2xl" />
+              <img src="/image copy copy.png" alt="AI-Generated code block showing original prompt and reasoning" className="relative w-full rounded-2xl shadow-2xl" />
             </motion.div>
             <motion.div
               className="order-1 lg:order-2 lg:pl-12"
