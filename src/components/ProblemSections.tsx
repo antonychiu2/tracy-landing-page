@@ -349,7 +349,7 @@ export function ProblemSections() {
             >
               <div className="absolute -inset-4 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-3xl opacity-20 blur-2xl"></div>
               <img
-                src="/image copy copy copy copy copy copy copy copy copy copy copy copy copy copy copy copy copy copy.png"
+                src="/image copy.png"
                 alt="Analytics Dashboard showing AI vs Human metrics"
                 className="w-full h-auto rounded-2xl shadow-2xl"
               />
