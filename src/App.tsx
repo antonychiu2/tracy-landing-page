@@ -8,6 +8,7 @@ import { Integrations } from './components/Integrations';
 import { FAQ } from './components/FAQ';
 import { SignupForm } from './components/SignupForm';
 import { Footer } from './components/Footer';
+import { DownloadSignups } from './components/DownloadSignups';
 import { detectAndStoreReferralCode } from './utils/referralTracking';
 
 function App() {
@@ -26,6 +27,7 @@ function App() {
       <FAQ />
       <SignupForm />
       <Footer />
+      <DownloadSignups />
     </div>
   );
 }
